@@ -8540,6 +8540,169 @@
      "text": "        "
     }
    ]
+  },
+  {
+   "id": 59479580116763,
+   "title": "November 17, 2026 Release Notes ",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/59479580116763-November-17-2026-Release-Notes",
+   "edited_at": "2026-12-01T16:36:44Z",
+   "detected_at": "2026-12-02T03:23:07Z",
+   "kind": "new",
+   "changes": []
+  },
+  {
+   "id": 6180091644955,
+   "title": "Flagging Open End Responses",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/6180091644955-Flagging-Open-End-Responses",
+   "edited_at": "2026-12-01T16:36:43Z",
+   "detected_at": "2026-12-02T03:23:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "removed",
+     "text": "Overview"
+    },
+    {
+     "op": "changed",
+     "old": "Using the Survey Editor",
+     "new": "1: Using the Survey Editor"
+    },
+    {
+     "op": "changed",
+     "old": "Using the XML Editor",
+     "new": "2: Using the XML Editor"
+    },
+    {
+     "op": "changed",
+     "old": "Parameters",
+     "new": "2.1: Parameters"
+    },
+    {
+     "op": "changed",
+     "old": "Reviewing Gibberish and Duplicate …",
+     "new": "3: Reviewing Gibberish and Duplicate …"
+    }
+   ]
+  },
+  {
+   "id": 58798175737883,
+   "title": "155.10 Release Notes ",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/58798175737883-155-10-Release-Notes",
+   "edited_at": "2026-12-01T16:36:42Z",
+   "detected_at": "2026-12-02T03:23:07Z",
+   "kind": "updated",
+   "more": 10,
+   "changes": [
+    {
+     "op": "changed",
+     "old": "Release Date: November 17, 2026",
+     "new": "Release Date: December 1, 2026"
+    },
+    {
+     "op": "added",
+     "text": "Dynamic Questions"
+    },
+    {
+     "op": "added",
+     "text": "Updated the AI model used by the Open Assist dynamic question and the AI Compute logic node to replace a model that's being retired. Open Assist follow-up questions now reflect the selected AI Personality more clearly and respond with care to serious or upsetting answers, whatever the personality. …"
+    },
+    {
+     "op": "added",
+     "text": "Programming and Tools"
+    },
+    {
+     "op": "added",
+     "text": "API"
+    },
+    {
+     "op": "added",
+     "text": "Added a new API endpoint to update a survey to the latest compatibility level. The survey must be a Delphi project, must not be live, and its current compat must not be retired. Use of this endpoint requires the survey.build permission."
+    },
+    {
+     "op": "added",
+     "text": "Learn More: Update Survey Compat"
+    },
+    {
+     "op": "removed",
+     "text": "Project Warnings"
+    }
+   ]
+  },
+  {
+   "id": 5313450889627,
+   "title": "Importing Recipients from Salesforce\n        ",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/5313450889627-Importing-Recipients-from-Salesforce",
+   "edited_at": "2026-06-16T18:10:08Z",
+   "detected_at": "2026-12-02T03:23:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "removed",
+     "text": "        "
+    }
+   ]
+  },
+  {
+   "id": 4409470034459,
+   "title": "Tips for Simplifying Logic\n        ",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409470034459-Tips-for-Simplifying-Logic",
+   "edited_at": "2024-07-17T11:11:24Z",
+   "detected_at": "2026-12-02T03:23:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "removed",
+     "text": "        "
+    }
+   ]
+  },
+  {
+   "id": 4409461532827,
+   "title": "Renaming a Survey\n        ",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409461532827-Renaming-a-Survey",
+   "edited_at": "2024-07-17T11:11:06Z",
+   "detected_at": "2026-12-02T03:23:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "removed",
+     "text": "        "
+    }
+   ]
+  },
+  {
+   "id": 9897655404699,
+   "title": "Beacon M16 Release Notes\n        ",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/9897655404699-Beacon-M16-Release-Notes",
+   "edited_at": "2024-07-17T11:08:49Z",
+   "detected_at": "2026-12-02T03:23:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "removed",
+     "text": "        "
+    }
+   ]
+  },
+  {
+   "id": 9897748472731,
+   "title": "147.9 Release Notes\n        ",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/9897748472731-147-9-Release-Notes",
+   "edited_at": "2024-07-17T11:07:47Z",
+   "detected_at": "2026-12-02T03:23:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "removed",
+     "text": "        "
+    }
+   ]
   }
  ]
 }

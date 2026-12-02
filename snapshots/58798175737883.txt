@@ -1,14 +1,15 @@
 Title: 155.10 Release Notes 
-Release Date: November 17, 2026
+Release Date: December 1, 2026
 Release Version: 155.10
 New Features
 Survey
-Project Warnings
-The “Blocked” tab in Project Warnings hides all warnings by default; click the individual pills to enable them.
-Learn More: Project Warnings Report
-Bug Fixes
+Dynamic Questions
+Updated the AI model used by the Open Assist dynamic question and the AI Compute logic node to replace a model that's being retired. Open Assist follow-up questions now reflect the selected AI Personality more clearly and respond with care to serious or upsetting answers, whatever the personality. Some AI Compute results, such as sentiment scores, may differ slightly from earlier results.
 Programming and Tools
-Custom Code Elements (Logic Nodes)
-Research Defender REVIEW v1 logic node now handles restored respondent data correctly.
 API
-Any datafeed API request that uses the fields parameter no longer fails when uuid is not included in the list. The response now always includes uuid, which is needed to track which records have already been returned.
+Added a new API endpoint to update a survey to the latest compatibility level. The survey must be a Delphi project, must not be live, and its current compat must not be retired. Use of this endpoint requires the survey.build permission.
+Learn More: Update Survey Compat
+Bug Fixes
+Data Retention
+Data Retention
+Inaccurate counts in the archive deletion report that included hibernated surveys when they should be excluded.
