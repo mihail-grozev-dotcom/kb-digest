@@ -9,7 +9,7 @@ Tip: You can click any of the options below to view more information about that 
 Company Settings: Make changes to your company’s information and security settings. These define the requirements for all members of your company.
 Users: Create and manage users.
 User Groups: Create and manage user groups.
-Project Tags: View a list of existing tags and the number of times each is used. Click a tag name to access all projects with that tag.
+Project Tags: View a list of existing tags and the number of times each is used. Select a tag name or its count to access all projects with that tag. You can also rename a tag or delete it from all projects.
 Directories: View a list of existing directories and create new sub-directories. Directories allow for a higher level of organization, for example, sharing project assets like a survey theme. It also allows you to sandbox users, giving a specific group of users access to a directory instead of applying on a per-project basis.
 Crosstabs Preferences: Configure the question, response, and table preferences across all your company’s crosstab reports.
 2. Statistics & Reports: Your company’s usage statistics and other reports.

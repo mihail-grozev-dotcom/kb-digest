@@ -1,5 +1,6 @@
 Title: Python Functions
 There are several built-in Python functions that can help save you time.
+Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview.
 1: allQuestions - Access Any Question
 allQuestions is a Python dictionary available in every survey. It contains all of the questions in the survey and can be used to access any question's sub-elements.
 For example, Q1.val = 1 is exactly the same as allQuestions["Q1"].val = 1.
@@ -13,7 +14,7 @@ For example:
 <number label="vQ1_Q4" size="3" where="execute">
 <title>HIDDEN: Q1 - Q4 Answers</title>
 <exec>
-for x in xrange(4):
+for x in range(4):
 question_label = "Q{}".format(x+1)
 question_value = allQuestions[question_label].val
 vQ1_Q4.rows[x].val = question_value
@@ -88,13 +89,13 @@ The getattr() function can be used to access attributes of a survey object. The 
 5.1: Syntax
 getattr(ELEMENT, ATTRIBUTE, DEFAULT)
 For example:
-<exec>print getattr(Q1, "title")
-print getattr(Q1, "label")
-print getattr(Q1, "r2").label
-print getattr(Q1, "r2").text
-print getattr(Q1, "r2")
+<exec>print(getattr(Q1, "title"))
+print(getattr(Q1, "label"))
+print(getattr(Q1, "r2").label)
+print(getattr(Q1, "r2").text)
+print(getattr(Q1, "r2"))
 Q1.val = getattr(Q1, "r2").index
-print getattr(Q1, "r2")
+print(getattr(Q1, "r2"))
 </exec>
 <radio label="Q1">
 <title>Please select one:</title>
@@ -106,7 +107,7 @@ print getattr(Q1, "r2")
 The code above produces the following result:
 The third parameter can be used to return a default value if the attribute doesn't exist. For example:
 <exec>
-print getattr(Q1, "r5", "There is no r5 in Q1")
+print(getattr(Q1, "r5", "There is no r5 in Q1"))
 </exec>
 6: setattr - Set an Element's Attribute Value
 The setattr function sets an attribute's value for a given element. The syntax for setattr is below:
@@ -148,7 +149,7 @@ For example:
 You can also use the p.markers persistent variable to check if markers exist.
 For example:
 <exec>
-for x in xrange(3):
+for x in range(3):
 if "Concept_{}".format(x+1) in p.markers:
 vConcept.val = x
 break
@@ -278,12 +279,12 @@ Syntax
 hasattr(ELEMENT, ATTRIBUTE)
 For example:
 <exec>
-print hasattr(Q1, "title") # True
-print hasattr(Q1, "label") # True
-print hasattr(Q1, "shuffle") # False
-print hasattr(Q1, "r2") # True
-print hasattr(Q1, "r5") # False
-print hasattr(Q1, "comment") # False
+print(hasattr(Q1, "title")) # True
+print(hasattr(Q1, "label")) # True
+print(hasattr(Q1, "shuffle")) # False
+print(hasattr(Q1, "r2")) # True
+print(hasattr(Q1, "r5")) # False
+print(hasattr(Q1, "comment")) # False
 </exec>
 <radio label="Q1">
 <title>Please select one:</title>

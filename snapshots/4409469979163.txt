@@ -54,6 +54,13 @@ Limitations
 The accordion style option is available only for surveys with a compat level of 144+.
 Accordion style grid questions are not optimized for surveys using Dark mode survey themes.
 In survey themes which display buttons and selections in the same color, selected responses default to blue in accordion style questions, regardless of which color is picked for them.
+2.5: Automatically Inserting Page Breaks
+Select Automatically insert page breaks when adding questions to add a page break before each new question you add in the Survey Editor. Page breaks are not added to existing questions.
+Page breaks are added only where they make sense:
+No page break is added after the last question in the survey.
+Multiple consecutive page breaks are prevented.
+Invisible elements, such as Markers and Descriptive Content, generally do not get automatic page breaks because they are meant for survey builders rather than participants.
+To stop automatically inserting page breaks, clear the check-box.
 3: Saving Display Settings
 Click Save to save any changes made to the display settings for the project.
 You can also click the arrow next to the Save button to select Save for this project, or if you would like these display settings to be set as the defaults for future projects as well, select Save and set as defaults.

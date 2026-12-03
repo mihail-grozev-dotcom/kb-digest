@@ -8703,6 +8703,1364 @@
      "text": "        "
     }
    ]
+  },
+  {
+   "id": 4409476977691,
+   "title": "Survey Compat Levels",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409476977691-Survey-Compat-Levels",
+   "edited_at": "2026-12-03T00:01:07Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "added",
+     "text": "M56"
+    },
+    {
+     "op": "added",
+     "text": "156"
+    },
+    {
+     "op": "added",
+     "text": "Runs surveys using compat=\"156\" or later on Python 3.14 instead of Python 2.7."
+    },
+    {
+     "op": "added",
+     "text": "New features and noncritical fixes target compat 156 and higher; earlier supported levels receive critical fixes only."
+    },
+    {
+     "op": "added",
+     "text": "Existing surveys are not converted automatically. Review and update survey code and custom dynamic questions, logic nodes, and hooks, then test a separate copy before upgrading a live survey."
+    },
+    {
+     "op": "added",
+     "text": "Requires Delphi data and removes support for some legacy features."
+    },
+    {
+     "op": "added",
+     "text": "Rollout begins December 2, 2026. Confirm availability on your server before upgrading."
+    },
+    {
+     "op": "added",
+     "text": "Learn More: Compat 156 (Python 3.14) Overview"
+    }
+   ]
+  },
+  {
+   "id": 4409469898139,
+   "title": "How to Create a Dynamic Question (DQ)",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409469898139-How-to-Create-a-Dynamic-Question-DQ",
+   "edited_at": "2026-12-03T00:01:06Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "added",
+     "text": "The same styles.xml file is used with both Python 2.7 and 3.14. If a DQ supports both compat 155 and lower and compat 156 and higher, its Python expressions in styles.xml must work in both versions. See Migrating Custom Resources to Python 3."
+    },
+    {
+     "op": "changed",
+     "old": "1.5: code.py",
+     "new": "1.5: code3.py / code.py"
+    },
+    {
+     "op": "changed",
+     "old": "… may also contain a code.py file. The code.py file allows for the application of some onLoad functions whenever the DQ is used, and is limited to Forsta-created system DQ's.",
+     "new": "… may also contain a code3.py (Compat 156 or higher) or code.py (Compat 155 or lower) file. The code3.py (Compat 156 or higher) or code.py (Compat 155 or lower) file allows for the application of some onLoad functions whenever the DQ is used, and is limited to Decipher-created system DQs."
+    },
+    {
+     "op": "added",
+     "text": "For details, see DQ Style Configuration (meta.xml) and Migrating Custom Resources to Python 3."
+    }
+   ]
+  },
+  {
+   "id": 4409476992795,
+   "title": "DQ Style Configuration (meta.xml)",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409476992795-DQ-Style-Configuration-meta-xml",
+   "edited_at": "2026-12-03T00:01:06Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "changed",
+     "old": "… at least that compat. For example, for compatibility with compat 114+, the compat should be:",
+     "new": "… at least that compat. You will still need to verify that your code can run on that compat level. For example, for compatibility with compat 144+, the compat should be:"
+    },
+    {
+     "op": "changed",
+     "old": "<compat>114</compat>",
+     "new": "<compat>144</compat>"
+    },
+    {
+     "op": "changed",
+     "old": "This tag declares what unusual question features this style works with via a comma-separated list of these items. If this tag is not set, the style cannot be applied to a question with those attributes. For example, the code from the Star Rating DQ below shows that this DQ will work with the noansw…",
+     "new": "This tag declares which unusual question features this style supports through a comma-separated list. If this tag is not set, the style cannot be applied to a question with those attributes. For example, the code from the Star Rating DQ below shows that this DQ will support the noanswer, open, surv…"
+    },
+    {
+     "op": "added",
+     "text": "The supports element can also include Python tokens. These tokens control which compat ranges show the DQ. For more information, see Migrating Custom Resources to Python 3."
+    }
+   ]
+  },
+  {
+   "id": 4409477055899,
+   "title": "Creating a Sample Source API",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409477055899-Creating-a-Sample-Source-API",
+   "edited_at": "2026-12-03T00:01:05Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "added",
+     "text": "Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview."
+    },
+    {
+     "op": "changed",
+     "old": "print \"RECEIVED:\", requestData",
+     "new": "print (\"RECEIVED:\", requestData)"
+    }
+   ]
+  },
+  {
+   "id": 4409477111707,
+   "title": "Editing XML",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409477111707-Editing-XML",
+   "edited_at": "2026-12-03T00:01:04Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "changed",
+     "old": "… the XML Editor, click \"Build\" in the navigation menu at the top of any project page. Then click \"More Tools\" and select \"Edit XML\".",
+     "new": "… the XML Editor, click Build in the navigation menu at the top of any project page. Then click More Tools and select Edit XML."
+    },
+    {
+     "op": "changed",
+     "old": "print 'Hello, world!'",
+     "new": "print ('Hello, world!')"
+    },
+    {
+     "op": "added",
+     "text": "Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview."
+    }
+   ]
+  },
+  {
+   "id": 58147925728795,
+   "title": "Compat 156 (Python 3.14) Syntax Changes",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/58147925728795-Compat-156-Python-3-14-Syntax-Changes",
+   "edited_at": "2026-12-03T00:01:03Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 65,
+   "changes": [
+    {
+     "op": "changed",
+     "old": "In Python 2, print is a statement. In Python 3, use the print() function. To redirect output, pass the destination to its file argument.",
+     "new": "Replace the Python 2 print statement with the Python 3 print() function."
+    },
+    {
+     "op": "added",
+     "text": "Replace the Python 2 xrange() with the Python 3 range()."
+    },
+    {
+     "op": "added",
+     "text": "In Python 3, string (str) are now unicode."
+    },
+    {
+     "op": "added",
+     "text": "Use key in mapping instead of mapping.has_key(key)."
+    },
+    {
+     "op": "added",
+     "text": "Replace Python 2.7 iteritems(), iterkeys(), and itervalues() with Python 3.14 items(), keys(), and values()."
+    },
+    {
+     "op": "added",
+     "text": "The Python 3.14 methods return views instead of lists. Convert a view to a list only when you need list behavior, such as indexing or a separate snapshot."
+    },
+    {
+     "op": "added",
+     "text": "if key in mapping:"
+    },
+    {
+     "op": "added",
+     "text": "for item_key, item_value in mapping.items():"
+    }
+   ]
+  },
+  {
+   "id": 58147945338779,
+   "title": "Migrating Custom Resources to Python 3",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/58147945338779-Migrating-Custom-Resources-to-Python-3",
+   "edited_at": "2026-12-03T00:01:03Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "changed",
+     "old": "… are not converted automatically.",
+     "new": "… are not converted automatically. Updating the file for one python version will not update the file for the other python version."
+    },
+    {
+     "op": "changed",
+     "old": "No p2 or p3 token",
+     "new": "No p2 nor p3 token"
+    },
+    {
+     "op": "removed",
+     "text": "4: Test and Maintain Both Versions"
+    },
+    {
+     "op": "removed",
+     "text": "Apply future fixes and improvements to both the Python 2 and Python 3 files. Changes to one version do not automatically update the other."
+    },
+    {
+     "op": "removed",
+     "text": "Test resource visibility and behavior with sandbox surveys that use each compat range before you apply changes to live resources. Forsta strongly recommends you include manual quality assurance (QA) for both Python versions. For existing sandbox and versioning guidance, see How to Create a Dynamic …"
+    },
+    {
+     "op": "removed",
+     "text": "For Python syntax changes, see Compat 156 (Python 3.14) Syntax Changes. Standard Python examples do not establish which modules or file operations are available in secure-survey execution. Review Secure Surveys Overview before using them in a secure survey."
+    }
+   ]
+  },
+  {
+   "id": 4409461299483,
+   "title": "Basic and Advanced Randomization",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409461299483-Basic-and-Advanced-Randomization",
+   "edited_at": "2026-12-02T21:10:03Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "added",
+     "text": "Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview."
+    },
+    {
+     "op": "changed",
+     "old": "Q1.rows.order = random.sample(xrange(4), 4)",
+     "new": "Q1.rows.order = random.sample(range(4), 4)"
+    }
+   ]
+  },
+  {
+   "id": 4409469843483,
+   "title": "Attributes for Report Settings",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409469843483-Attributes-for-Report-Settings",
+   "edited_at": "2026-12-02T21:10:03Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "added",
+     "text": "Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview."
+    },
+    {
+     "op": "changed",
+     "old": "… available character sets on Python.org.",
+     "new": "… available character sets on Python.org (Python 2.7; Python 3.14)."
+    }
+   ]
+  },
+  {
+   "id": 4409461308187,
+   "title": "Cronwrap",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409461308187-Cronwrap",
+   "edited_at": "2026-12-02T21:10:02Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "added",
+     "text": "Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview."
+    }
+   ]
+  },
+  {
+   "id": 4409461315355,
+   "title": "Customizing the Image Map Element",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409461315355-Customizing-the-Image-Map-Element",
+   "edited_at": "2026-12-02T21:10:01Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "changed",
+     "old": "for i in xrange(0, count):",
+     "new": "for i in range(0, count):"
+    },
+    {
+     "op": "added",
+     "text": "Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview."
+    }
+   ]
+  },
+  {
+   "id": 4409476936987,
+   "title": "Element Attributes",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409476936987-Element-Attributes",
+   "edited_at": "2026-12-02T21:10:00Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "added",
+     "text": "Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview."
+    },
+    {
+     "op": "changed",
+     "old": "… be a valid Python identifier)",
+     "new": "… be a valid Python identifier (Python 2.7; Python 3.14))"
+    },
+    {
+     "op": "changed",
+     "old": "… be a valid Python identifier.",
+     "new": "… be a valid Python identifier (Python 2.7; Python 3.14)."
+    }
+   ]
+  },
+  {
+   "id": 4409469856155,
+   "title": "Decipher Technology: Python",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409469856155-Decipher-Technology-Python",
+   "edited_at": "2026-12-02T21:10:00Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 2,
+   "changes": [
+    {
+     "op": "added",
+     "text": "Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview."
+    },
+    {
+     "op": "changed",
+     "old": "print \"There are\", count, \"rows in\", question.label",
+     "new": "print(\"There are\", count, \"rows in\", question.label)"
+    },
+    {
+     "op": "changed",
+     "old": "print i",
+     "new": "print(i)"
+    },
+    {
+     "op": "changed",
+     "old": "See Python.org to learn more about …",
+     "new": "See Python.org (Python 2.7; Python 3.14) to learn more about …"
+    },
+    {
+     "op": "changed",
+     "old": "The Python Tutorial",
+     "new": "The Python Tutorial (Python 2.7; Python 3.14)"
+    },
+    {
+     "op": "changed",
+     "old": "The Python Language Reference",
+     "new": "The Python Language Reference (Python 2.7; Python 3.14)"
+    },
+    {
+     "op": "changed",
+     "old": "Lexical Analysis",
+     "new": "Lexical Analysis (Python 2.7; Python 3.14)"
+    },
+    {
+     "op": "added",
+     "text": "Data Model (Python 2.7; Python 3.14)"
+    }
+   ]
+  },
+  {
+   "id": 4415990013083,
+   "title": "Managing Data with the Transform Command",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4415990013083-Managing-Data-with-the-Transform-Command",
+   "edited_at": "2026-12-02T21:09:59Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "added",
+     "text": "Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview."
+    },
+    {
+     "op": "changed",
+     "old": "transform -t . 'print \"uuid = %s, status = %s\" % (uuid, status)'",
+     "new": "transform -t . 'print (\"uuid = %s, status = %s\" % (uuid, status))'"
+    }
+   ]
+  },
+  {
+   "id": 4409469868315,
+   "title": "Overview of Question and Element Tags",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409469868315-Overview-of-Question-and-Element-Tags",
+   "edited_at": "2026-12-02T21:09:59Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "added",
+     "text": "Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview."
+    },
+    {
+     "op": "changed",
+     "old": "… (must be valid Python identifier)",
+     "new": "… (must be valid Python identifier (Python 2.7; Python 3.14))"
+    }
+   ]
+  },
+  {
+   "id": 4409469864347,
+   "title": "Marker Tag: Set a Survey Marker",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409469864347-Marker-Tag-Set-a-Survey-Marker",
+   "edited_at": "2026-12-02T21:09:59Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "changed",
+     "old": "… <marker> element can be easily identified (but can not be edited) within the Survey Editor.",
+     "new": "… <marker> element can be identified within the Survey Editor. You can also add and edit markers in the Survey Editor using the Marker Element."
+    },
+    {
+     "op": "changed",
+     "old": "… by using the hasMarker(...) function. (e.g., hasMarker('my_marker')). See Python Functions …",
+     "new": "… by using the hasMarker(...) function (for example, hasMarker('my_marker')). See Python Functions …"
+    }
+   ]
+  },
+  {
+   "id": 4409469870363,
+   "title": "Overview of the Survey Tag and Quick Links",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409469870363-Overview-of-the-Survey-Tag-and-Quick-Links",
+   "edited_at": "2026-12-02T21:09:58Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "added",
+     "text": "Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview."
+    },
+    {
+     "op": "changed",
+     "old": "Changes downloaded data character encoding.",
+     "new": "Changes downloaded data character encoding (Python 2.7; Python 3.14)."
+    }
+   ]
+  },
+  {
+   "id": 4409476962587,
+   "title": "Python Expressions",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409476962587-Python-Expressions",
+   "edited_at": "2026-12-02T21:09:57Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 74,
+   "changes": [
+    {
+     "op": "changed",
+     "old": "Be sure to read …",
+     "new": "Tip: Be sure to read …"
+    },
+    {
+     "op": "added",
+     "text": "Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview."
+    },
+    {
+     "op": "changed",
+     "old": "print Q1",
+     "new": "print(Q1)"
+    },
+    {
+     "op": "changed",
+     "old": "print Q1.label",
+     "new": "print(Q1.label)"
+    },
+    {
+     "op": "changed",
+     "old": "print Q1.title",
+     "new": "print(Q1.title)"
+    },
+    {
+     "op": "changed",
+     "old": "print Q1.val",
+     "new": "print(Q1.val)"
+    },
+    {
+     "op": "changed",
+     "old": "print Q1.selected",
+     "new": "print(Q1.selected)"
+    },
+    {
+     "op": "changed",
+     "old": "print Q1.selected.label",
+     "new": "print(Q1.selected.label)"
+    }
+   ]
+  },
+  {
+   "id": 4409476961563,
+   "title": "Pipe Tag: Show Information Conditionally",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409476961563-Pipe-Tag-Show-Information-Conditionally",
+   "edited_at": "2026-12-02T21:09:57Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "added",
+     "text": "Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview."
+    },
+    {
+     "op": "changed",
+     "old": "for x in xrange(3):",
+     "new": "for x in range(3):"
+    },
+    {
+     "op": "changed",
+     "old": "For example, we can rewrite the example …",
+     "new": "For example, you can rewrite the example …"
+    },
+    {
+     "op": "changed",
+     "old": "… the built-in Python function, format, to replace only the changing parts (e.g., the concept number).",
+     "new": "… the built-in Python function, format (Python 2.7; Python 3.14), to replace only the changing parts (for example, the concept number)."
+    },
+    {
+     "op": "changed",
+     "old": "for x in xrange(3):",
+     "new": "for x in range(3):"
+    }
+   ]
+  },
+  {
+   "id": 4409469874843,
+   "title": "Secure Surveys Overview",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409469874843-Secure-Surveys-Overview",
+   "edited_at": "2026-12-02T21:09:54Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 3,
+   "changes": [
+    {
+     "op": "added",
+     "text": "Forsta recommends that you use secure surveys. Secure surveys keep each survey project in its own sandbox environment, protecting the server and other projects from impacting each other."
+    },
+    {
+     "op": "added",
+     "text": "When a survey is secure, Survey A cannot write Python code in an exec block that accesses the server, accesses files and data of Survey B (or any other survey), or creates issues for the server/other survey projects."
+    },
+    {
+     "op": "added",
+     "text": "To run code that performs an action outside of a survey, you must create a logic node."
+    },
+    {
+     "op": "added",
+     "text": "Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview."
+    },
+    {
+     "op": "changed",
+     "old": ">>> print first",
+     "new": ">>> print (first)"
+    },
+    {
+     "op": "changed",
+     "old": ">>> print rest",
+     "new": ">>> print (rest)"
+    },
+    {
+     "op": "changed",
+     "old": ">>> print util.generatePassword(12)",
+     "new": ">>> print (util.generatePassword(12))"
+    },
+    {
+     "op": "changed",
+     "old": "… version of the Python collections.defaultdict. Its a dictionary that …",
+     "new": "… version of the Python collections.defaultdict (Python 2.7; Python 3.14). Its a dictionary that …"
+    }
+   ]
+  },
+  {
+   "id": 4409476963483,
+   "title": "Python Functions",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409476963483-Python-Functions",
+   "edited_at": "2026-12-02T21:09:54Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 8,
+   "changes": [
+    {
+     "op": "added",
+     "text": "Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview."
+    },
+    {
+     "op": "changed",
+     "old": "for x in xrange(4):",
+     "new": "for x in range(4):"
+    },
+    {
+     "op": "changed",
+     "old": "<exec>print getattr(Q1, \"title\")",
+     "new": "<exec>print(getattr(Q1, \"title\"))"
+    },
+    {
+     "op": "changed",
+     "old": "print getattr(Q1, \"label\")",
+     "new": "print(getattr(Q1, \"label\"))"
+    },
+    {
+     "op": "changed",
+     "old": "print getattr(Q1, \"r2\").label",
+     "new": "print(getattr(Q1, \"r2\").label)"
+    },
+    {
+     "op": "changed",
+     "old": "print getattr(Q1, \"r2\").text",
+     "new": "print(getattr(Q1, \"r2\").text)"
+    },
+    {
+     "op": "changed",
+     "old": "print getattr(Q1, \"r2\")",
+     "new": "print(getattr(Q1, \"r2\"))"
+    },
+    {
+     "op": "changed",
+     "old": "print getattr(Q1, \"r2\")",
+     "new": "print(getattr(Q1, \"r2\"))"
+    }
+   ]
+  },
+  {
+   "id": 4409469880219,
+   "title": "Survey Transformation System",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409469880219-Survey-Transformation-System",
+   "edited_at": "2026-12-02T21:09:53Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "added",
+     "text": "Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview."
+    },
+    {
+     "op": "changed",
+     "old": "print newQuota.complete",
+     "new": "print(newQuota.complete)"
+    },
+    {
+     "op": "changed",
+     "old": "print count",
+     "new": "print(count)"
+    },
+    {
+     "op": "changed",
+     "old": "If count > 0:",
+     "new": "if count > 0:"
+    }
+   ]
+  },
+  {
+   "id": 4409469905307,
+   "title": "Creating a Discrete Choice Model (DCM) Question",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409469905307-Creating-a-Discrete-Choice-Model-DCM-Question",
+   "edited_at": "2026-12-02T21:09:52Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 4,
+   "changes": [
+    {
+     "op": "added",
+     "text": "Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview."
+    },
+    {
+     "op": "changed",
+     "old": "print \"***** STAFF ONLY *****\"",
+     "new": "print (\"***** STAFF ONLY *****\")"
+    },
+    {
+     "op": "changed",
+     "old": "print \"***** DCM Matrix *****\"",
+     "new": "print (\"***** DCM Matrix *****\")"
+    },
+    {
+     "op": "changed",
+     "old": "print \"Version_Task: %s\" % vt",
+     "new": "print (\"Version_Task: %s\" % vt)"
+    },
+    {
+     "op": "changed",
+     "old": "print \"Concept %s: %s\" % (concept,attributes)",
+     "new": "print (\"Concept %s: %s\" % (concept,attributes))"
+    },
+    {
+     "op": "changed",
+     "old": "print p.markers",
+     "new": "print (p.markers)"
+    },
+    {
+     "op": "changed",
+     "old": "print p.markers",
+     "new": "print (p.markers)"
+    },
+    {
+     "op": "changed",
+     "old": "print \"***** STAFF ONLY *****\"",
+     "new": "print (\"***** STAFF ONLY *****\")"
+    }
+   ]
+  },
+  {
+   "id": 4409477002907,
+   "title": "Adding a Typing Tool or Segmentation Algorithm",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409477002907-Adding-a-Typing-Tool-or-Segmentation-Algorithm",
+   "edited_at": "2026-12-02T21:09:52Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "added",
+     "text": "Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview."
+    },
+    {
+     "op": "changed",
+     "old": "print \"Participant Answers: %s\" % p.resp_answers",
+     "new": "print (\"Participant Answers: %s\" % p.resp_answers)"
+    }
+   ]
+  },
+  {
+   "id": 4417360578075,
+   "title": "Creating a MaxDiff Question - Alternatives Method",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4417360578075-Creating-a-MaxDiff-Question-Alternatives-Method",
+   "edited_at": "2026-12-02T21:09:51Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 5,
+   "changes": [
+    {
+     "op": "added",
+     "text": "Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview."
+    },
+    {
+     "op": "changed",
+     "old": "print \"*****STAFF ONLY*****\"",
+     "new": "print (\"*****STAFF ONLY*****\")"
+    },
+    {
+     "op": "changed",
+     "old": "print \"Version_Task: %s\" % vt",
+     "new": "print (\"Version_Task: %s\" % vt)"
+    },
+    {
+     "op": "changed",
+     "old": "print \"Item %s: %s\" % (r.index+1, items[r.index])",
+     "new": "print (\"Item %s: %s\" % (r.index+1, items[r.index]))"
+    },
+    {
+     "op": "changed",
+     "old": "print p.markers",
+     "new": "print (p.markers)"
+    },
+    {
+     "op": "changed",
+     "old": "print \"*****STAFF ONLY*****\"",
+     "new": "print (\"*****STAFF ONLY*****\")"
+    },
+    {
+     "op": "changed",
+     "old": "print \"Version_Task: %s\" % vt",
+     "new": "print (\"Version_Task: %s\" % vt)"
+    },
+    {
+     "op": "changed",
+     "old": "print \"Item %s: %s\" % (r.index+1, items[r.index])",
+     "new": "print (\"Item %s: %s\" % (r.index+1, items[r.index]))"
+    }
+   ]
+  },
+  {
+   "id": 4417353757083,
+   "title": "Creating a MaxDiff Question - Indices Method",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4417353757083-Creating-a-MaxDiff-Question-Indices-Method",
+   "edited_at": "2026-12-02T21:09:50Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 5,
+   "changes": [
+    {
+     "op": "added",
+     "text": "Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview."
+    },
+    {
+     "op": "changed",
+     "old": "print \"*****STAFF ONLY*****\"",
+     "new": "print (\"*****STAFF ONLY*****\")"
+    },
+    {
+     "op": "changed",
+     "old": "print \"Version_Task: %s\" % vt",
+     "new": "print (\"Version_Task: %s\" % vt)"
+    },
+    {
+     "op": "changed",
+     "old": "print \"Item %s: %s\" % (i+1,items[i])",
+     "new": "print (\"Item %s: %s\" % (i+1,items[i]))"
+    },
+    {
+     "op": "changed",
+     "old": "print p.markers",
+     "new": "print (p.markers)"
+    },
+    {
+     "op": "changed",
+     "old": "print \"*****STAFF ONLY*****\"",
+     "new": "print (\"*****STAFF ONLY*****\")"
+    },
+    {
+     "op": "changed",
+     "old": "print \"Version_Task: %s\" % vt",
+     "new": "print (\"Version_Task: %s\" % vt)"
+    },
+    {
+     "op": "changed",
+     "old": "print \"Item %s: %s\" % (i+1,items[i])",
+     "new": "print (\"Item %s: %s\" % (i+1,items[i]))"
+    }
+   ]
+  },
+  {
+   "id": 4409461412251,
+   "title": "How to Retrieve a Survey Datamap Using the Decipher API",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409461412251-How-to-Retrieve-a-Survey-Datamap-Using-the-Decipher-API",
+   "edited_at": "2026-12-02T21:09:49Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "changed",
+     "old": "… a Python 2.7 / 3.x capable system and enter …",
+     "new": "… a Python 2.7 / 3.14 capable system and enter …"
+    },
+    {
+     "op": "added",
+     "text": "Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview."
+    },
+    {
+     "op": "changed",
+     "old": "print \"There are %d questions\" % len(res['questions'])",
+     "new": "print (\"There are %d questions\" % len(res['questions']))"
+    },
+    {
+     "op": "changed",
+     "old": "print \"Question label\", q['qlabel']",
+     "new": "print (\"Question label\", q['qlabel'])"
+    },
+    {
+     "op": "changed",
+     "old": "print \" .. has %d variables\" % len(q['variables'])",
+     "new": "print (\" .. has %d variables\" % len(q['variables']))"
+    },
+    {
+     "op": "changed",
+     "old": "print \" %s\" % v['label']",
+     "new": "print (\" %s\" % v['label'])"
+    }
+   ]
+  },
+  {
+   "id": 4409469979163,
+   "title": "Configuring Survey Display Settings",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409469979163-Configuring-Survey-Display-Settings",
+   "edited_at": "2026-12-02T21:09:48Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "added",
+     "text": "2.5: Automatically Inserting Page Breaks"
+    },
+    {
+     "op": "added",
+     "text": "Select Automatically insert page breaks when adding questions to add a page break before each new question you add in the Survey Editor. Page breaks are not added to existing questions."
+    },
+    {
+     "op": "added",
+     "text": "Page breaks are added only where they make sense:"
+    },
+    {
+     "op": "added",
+     "text": "No page break is added after the last question in the survey."
+    },
+    {
+     "op": "added",
+     "text": "Multiple consecutive page breaks are prevented."
+    },
+    {
+     "op": "added",
+     "text": "Invisible elements, such as Markers and Descriptive Content, generally do not get automatic page breaks because they are meant for survey builders rather than participants."
+    },
+    {
+     "op": "added",
+     "text": "To stop automatically inserting page breaks, clear the check-box."
+    }
+   ]
+  },
+  {
+   "id": 4409461451035,
+   "title": "Assigning Balanced Concepts in Quotas with Multiple Variables",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409461451035-Assigning-Balanced-Concepts-in-Quotas-with-Multiple-Variables",
+   "edited_at": "2026-12-02T21:09:48Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "added",
+     "text": "Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview."
+    },
+    {
+     "op": "changed",
+     "old": "for marker in xrange(3):",
+     "new": "for marker in range(3):"
+    }
+   ]
+  },
+  {
+   "id": 4409477098523,
+   "title": "Suggested Reading for Scripting",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409477098523-Suggested-Reading-for-Scripting",
+   "edited_at": "2026-12-02T21:09:47Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "changed",
+     "old": "Python Functions",
+     "new": "Python Functions (Python 2.7; Python 3.14)"
+    },
+    {
+     "op": "changed",
+     "old": "Python Tutorial",
+     "new": "Python Tutorial (Python 2 ; Python 3.14)"
+    },
+    {
+     "op": "added",
+     "text": "Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview."
+    }
+   ]
+  },
+  {
+   "id": 4409470050715,
+   "title": "Tagging Projects",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409470050715-Tagging-Projects",
+   "edited_at": "2026-12-02T21:09:46Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "changed",
+     "old": "To remove tags from a project, select the project in the portal to open the project page. Then locate the tag you want to remove and click the 'x' for that tag.",
+     "new": "To remove a tag from a single project, select the project in the portal to open the project page. Then locate the tag you want to remove and select the 'x' for that tag. To remove a tag from all projects at once, see Managing Tags from the Company Page."
+    },
+    {
+     "op": "added",
+     "text": "3: Managing Tags from the Company Page"
+    },
+    {
+     "op": "added",
+     "text": "Supervisors and Staff can view and manage all of the tags used in their company from the company page. To open the Project Tags page, select your company name or logo at the top left of the Portal, then select Project Tags in the left panel."
+    },
+    {
+     "op": "added",
+     "text": "Note: The Rename and Delete options are available with Compat 156+ (Python 3)."
+    },
+    {
+     "op": "added",
+     "text": "The Project Tags page lists every tag in your company and the number of projects that use it. You can select a column heading to sort the list, and use the pagination controls at the bottom of the list to move between pages. Select a tag name or its count to open the Portal with a search for that t…"
+    },
+    {
+     "op": "added",
+     "text": "Renaming a tag: Select Rename for the tag, enter the new name, and select Apply. The tag is renamed on every project that uses it. Renaming a tag to the same name as another tag merges the tags."
+    },
+    {
+     "op": "added",
+     "text": "Deleting a tag: Select Delete for the tag, then select OK to confirm. The tag is removed from every project that uses it. To remove a tag from a single project instead, see 2: Removing Tags above."
+    }
+   ]
+  },
+  {
+   "id": 10100597040795,
+   "title": "Adding Quotas Using the XML Editor",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/10100597040795-Adding-Quotas-Using-the-XML-Editor",
+   "edited_at": "2026-12-02T21:09:45Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "changed",
+     "old": "This document describes the …",
+     "new": "Tip: This document describes the …"
+    },
+    {
+     "op": "added",
+     "text": "Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview."
+    },
+    {
+     "op": "changed",
+     "old": "for x in xrange(3):",
+     "new": "for x in range(3):"
+    },
+    {
+     "op": "changed",
+     "old": "for x in xrange(3):",
+     "new": "for x in range(3):"
+    },
+    {
+     "op": "changed",
+     "old": "… For instance, you can print p.markers to see all of …",
+     "new": "… For instance, you can print(p.markers) to see all of …"
+    }
+   ]
+  },
+  {
+   "id": 59547690132507,
+   "title": "Marker Element",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/59547690132507-Marker-Element",
+   "edited_at": "2026-12-02T18:42:17Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "new",
+   "changes": []
+  },
+  {
+   "id": 4409469855131,
+   "title": "Decipher Clips Installation",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409469855131-Decipher-Clips-Installation",
+   "edited_at": "2026-12-02T18:42:14Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "added",
+     "text": "Note: The Python installation steps below describe the local CLIPS tools, not the survey's Python version. Python 3.14 survey functionality requires Compat 156 or higher; surveys using Compat 155 or earlier continue to use Python 2.7."
+    }
+   ]
+  },
+  {
+   "id": 12948736551963,
+   "title": "Server Customizations (Hooks System)",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/12948736551963-Server-Customizations-Hooks-System",
+   "edited_at": "2026-12-02T18:42:12Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "added",
+     "text": "Keep the Python 2 (compat 155 and lower) implementation in hooks.py and add an adjacent hooks3.py implementation for compat 156 and higher. Hooks without hooks3.py are not available to those surveys with compat 156+. You will need to apply future fixes and improvements to both files. See Migrating …"
+    }
+   ]
+  },
+  {
+   "id": 4409461393051,
+   "title": "DQ Styles (styles.xml)",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409461393051-DQ-Styles-styles-xml",
+   "edited_at": "2026-12-02T18:42:03Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "added",
+     "text": "A DQ uses the same styles.xml file for both Python 2.7 and 3.14. If the DQ supports both compat 155 and lower and compat 156 and higher, its Python expressions, including @if and ${...}, must work in both Python versions. See Migrating Custom Resources to Python 3."
+    }
+   ]
+  },
+  {
+   "id": 4409477040667,
+   "title": "Loop Tag: Cycle Through Questions",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409477040667-Loop-Tag-Cycle-Through-Questions",
+   "edited_at": "2026-12-02T18:41:57Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "changed",
+     "old": "The built-in Python function, format, is used.",
+     "new": "The built-in Python function, format (Python 2.7; Python 3.14), is used."
+    }
+   ]
+  },
+  {
+   "id": 4409461435803,
+   "title": "Creating a Logic Node",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409461435803-Creating-a-Logic-Node",
+   "edited_at": "2026-12-02T18:41:57Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "changed",
+     "old": "… located inside of a logic.py file.",
+     "new": "… located inside of a logic3.py (Compat 156 or higher) or logic.py (Compat 155 or lower) file. See Migrating Custom Resources to Python 3 for more information on the difference between logic.py and logic3.py."
+    },
+    {
+     "op": "added",
+     "text": "The same logic node version can support both Python 2 and 3, if both logic.py and logic3.py present. Make sure that the functionality is updated in both .py files. Alternatively, you may create a second version of the logic node to use with Python 3 (that is keep version 1 (v1 subdirectory) as Pyth…"
+    },
+    {
+     "op": "changed",
+     "old": "… contained entirely in a logic.py file which can be …",
+     "new": "… contained entirely in a logic3.py (Compat 156 or higher) or logic.py (Compat 155 or lower) file which can be …"
+    },
+    {
+     "op": "changed",
+     "old": "lib/sys/lnname/v1: This location houses only Forsta-created …",
+     "new": "p3/lib/logic_nodes/: For servers with Python 3 enabled (Compat 156+), this location houses only Forsta-created …"
+    },
+    {
+     "op": "added",
+     "text": "lib/sys/lnname/v1: For servers without Python 3 (without Compat 156+), this location houses only Forsta-created standard logic nodes, which will apply server-wide."
+    },
+    {
+     "op": "added",
+     "text": "For compat 156 and later, add logic3.py beside logic.py. Keep both files so surveys on earlier compat levels can continue to use the Python 2 implementation. A logic node without logic3.py is not available to compat 156 and later surveys."
+    },
+    {
+     "op": "added",
+     "text": "Apply future fixes and improvements to both files. For details, see Migrating Custom Resources to Python 3."
+    },
+    {
+     "op": "changed",
+     "old": "print marker.markerName",
+     "new": "print (marker.markerName)"
+    }
+   ]
+  },
+  {
+   "id": 4409461491739,
+   "title": "Question and Element Types",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409461491739-Question-and-Element-Types",
+   "edited_at": "2026-12-02T18:41:54Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "changed",
+     "old": "7.5: Quota",
+     "new": "7.5: Marker"
+    },
+    {
+     "op": "added",
+     "text": "The Marker element sets a marker on a participant's record as they move through the survey. You can reference the marker later in the survey to control logic."
+    },
+    {
+     "op": "added",
+     "text": "Learn more: Marker Element"
+    },
+    {
+     "op": "added",
+     "text": "7.6: Quota"
+    },
+    {
+     "op": "changed",
+     "old": "7.6: Reusable Answer List",
+     "new": "7.7: Reusable Answer List"
+    },
+    {
+     "op": "changed",
+     "old": "7.7: Skip",
+     "new": "7.8: Skip"
+    },
+    {
+     "op": "changed",
+     "old": "7.8: Terminate",
+     "new": "7.9: Terminate"
+    }
+   ]
+  },
+  {
+   "id": 4409470036251,
+   "title": "Managing Your Company Page",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409470036251-Managing-Your-Company-Page",
+   "edited_at": "2026-12-02T18:41:51Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "changed",
+     "old": "… times each is used. Click a tag name to access all projects with that tag.",
+     "new": "… times each is used. Select a tag name or its count to access all projects with that tag. You can also rename a tag or delete it from all projects."
+    }
+   ]
+  },
+  {
+   "id": 58215160812059,
+   "title": "Compat 156 (Python 3.14) Overview",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/58215160812059-Compat-156-Python-3-14-Overview",
+   "edited_at": "2026-12-02T18:41:48Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 26,
+   "changes": [
+    {
+     "op": "added",
+     "text": "Decipher is updating to Python 3.14 to keep its core infrastructure up-to-date to support future product development and provide access to newer features and libraries that Python offers. All new features will be developed only in Python 3. Non-critical bugs will also be fixed only in Python 3. Onl…"
+    },
+    {
+     "op": "added",
+     "text": "For more information ,see:"
+    },
+    {
+     "op": "added",
+     "text": "Compat 156 (Python 3.14) FAQ"
+    },
+    {
+     "op": "added",
+     "text": "Compat 156 (Python 3.14) Syntax Changes"
+    },
+    {
+     "op": "added",
+     "text": "Migrating Custom Resources to Python 3"
+    },
+    {
+     "op": "changed",
+     "old": "… level is 156. Surveys using compat=\"156\" and p3=\"1\" or …",
+     "new": "… level is 156. Surveys with compat=\"156\" and p3=\"1\" or …"
+    },
+    {
+     "op": "added",
+     "text": "Replace print \"something\" with print(\"something\")."
+    },
+    {
+     "op": "added",
+     "text": "Replace xrange with range."
+    }
+   ]
+  },
+  {
+   "id": 58147945694491,
+   "title": "Compat 156 (Python 3.14) FAQ",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/58147945694491-Compat-156-Python-3-14-FAQ",
+   "edited_at": "2026-12-02T18:41:48Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "changed",
+     "old": "… to production environments on November 30, 2026. The rollout is …",
+     "new": "… to production environments on December 2, 2026. The rollout is …"
+    },
+    {
+     "op": "added",
+     "text": "Surveys without delphi=\"1\""
+    },
+    {
+     "op": "removed",
+     "text": "Non-Delphi Data"
+    }
+   ]
+  },
+  {
+   "id": 5313450889627,
+   "title": "Importing Recipients from Salesforce\n        ",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/5313450889627-Importing-Recipients-from-Salesforce",
+   "edited_at": "2026-06-16T18:10:08Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "removed",
+     "text": "        "
+    }
+   ]
+  },
+  {
+   "id": 4409470034459,
+   "title": "Tips for Simplifying Logic\n        ",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409470034459-Tips-for-Simplifying-Logic",
+   "edited_at": "2024-07-17T11:11:24Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "removed",
+     "text": "        "
+    }
+   ]
+  },
+  {
+   "id": 4409461532827,
+   "title": "Renaming a Survey\n        ",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409461532827-Renaming-a-Survey",
+   "edited_at": "2024-07-17T11:11:06Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "removed",
+     "text": "        "
+    }
+   ]
+  },
+  {
+   "id": 9897655404699,
+   "title": "Beacon M16 Release Notes\n        ",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/9897655404699-Beacon-M16-Release-Notes",
+   "edited_at": "2024-07-17T11:08:49Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "removed",
+     "text": "        "
+    }
+   ]
+  },
+  {
+   "id": 9897748472731,
+   "title": "147.9 Release Notes\n        ",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/9897748472731-147-9-Release-Notes",
+   "edited_at": "2024-07-17T11:07:47Z",
+   "detected_at": "2026-12-03T08:05:07Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "removed",
+     "text": "        "
+    }
+   ]
   }
  ]
 }

@@ -6,7 +6,7 @@ Decipher is updating to Python 3.14 to keep its core infrastructure up-to-date t
 2: What are the benefits of Python 3.14?
 Forsta recommends upgrading to compat 156 when it is available to receive new features and non-critical bug fixes. Some workloads may see performance improvements, but results vary. No specific performance gain is guaranteed.
 3: When is Decipher upgrading to Compat 156?
-Forsta plans to begin rolling out Compat 156 (Python 3.14) to production environments on November 30, 2026. The rollout is expected to be complete by the second quarter of 2027.
+Forsta plans to begin rolling out Compat 156 (Python 3.14) to production environments on December 2, 2026. The rollout is expected to be complete by the second quarter of 2027.
 4: Which compat levels use Python 3.14?
 Surveys using compat 156 or later run on Python 3.14. Surveys using compat 155 or earlier continue to run on Python 2.7. Python 2.7 survey code may require changes before it can run on Python 3.14. See Survey Compat Levels for current support and retirement rules.
 5: How does Compat 156 affect custom dynamic questions, logic nodes, and hooks?
@@ -23,6 +23,6 @@ No, existing surveys are not converted automatically. You will need to review an
 Yes. Test survey behavior and custom resources at the target compat level. Manual quality assurance testing remains necessary, even when conversion assistance is used.
 11: Which legacy features are unavailable at compat 156?
 The following known legacy features are unavailable at compat 156 and later. Their legacy behavior may remain available on earlier compat levels only where those levels are still supported.
-Non-Delphi Data
+Surveys without delphi="1"
 Non-secure Shell Surveys (not HTTP/HTTPS)
 Un-Secure Surveys (where the SECURE file has been removed)

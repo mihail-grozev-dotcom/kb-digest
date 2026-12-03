@@ -1,6 +1,10 @@
 Title: Secure Surveys Overview
 When you create a project from the portal, or edit the project using the XML editor, or edit survey module in the survey editor, the resulting survey is 'secure.' With a secure survey there are some restrictions on the code that is allowed as described in this document.
 Note: This does not apply to any surveys created through the shell environment.
+Forsta recommends that you use secure surveys. Secure surveys keep each survey project in its own sandbox environment, protecting the server and other projects from impacting each other.
+When a survey is secure, Survey A cannot write Python code in an exec block that accesses the server, accesses files and data of Survey B (or any other survey), or creates issues for the server/other survey projects.
+To run code that performs an action outside of a survey, you must create a logic node.
+Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview.
 1: Embedded Code and Python Code Restrictions
 Code that executes for the participant such as exec, conditions, and rowCond etc., generally has access to all question data and can examine it, and modify it (e.g. modify text values).
 The following lists the Python code restrictions:
@@ -149,9 +153,9 @@ Description
 oneArgument
 Extracts the first space-delimited word from a strong and returns the word and the rest of the string
 >>> first, rest = oneArgument("some words here")
->>> print first
+>>> print (first)
 some
->>> print rest
+>>> print (rest)
 words here
 nullfun
 Takes any amount of arguments and always returns "None." It is occasionally useful as a "data sink"
@@ -159,26 +163,26 @@ indices
 Exists only for backwards compatibility. Instead use the builtin enumeratePython function
 generatePassword
 Generates a random string of alphanumeric digits with the specified number of characters
->>> print util.generatePassword(12)
+>>> print (util.generatePassword(12))
 nn7vrbm18t1d
 flatten
 Concatenates a possibly nested sequence of other sequences. Strings are not flattened, but lists and tuples are flattened
 >>> flatten([[1,2,3], 4, 5, ["six", "seven"]])
 [1, 2, 3, 4, 5, 'six', 'seven']
 ddict
-Is a limited version of the Python collections.defaultdict. Its a dictionary that can be provide a default value for items that are not found.
+Is a limited version of the Python collections.defaultdict (Python 2.7; Python 3.14). Its a dictionary that can be provide a default value for items that are not found.
 >>> d = ddict()
 >>> d["joe"] = 42
->>> print d["joe"], d["bob"], d["janet"]
+>>> print (d["joe"], d["bob"], d["janet"])
 42 0 0
 commaify
 Formats a number as a string, inserting commas every 3 digits.
 >>> commaify(12345678)
 '12,345,678'
 v2All
-Returns "True" if all elements of the passed sequence are true. Otherwise, it returns "False." This is equivalent to Python builtin function, all
+Returns "True" if all elements of the passed sequence are true. Otherwise, it returns "False." This is equivalent to Python builtin function, all (Python 2.7; Python 3.14)
 v2Any
-Returns the first "true" object in a sequence. This differs slightly from the Python builtin function, any
+Returns the first "true" object in a sequence. This differs slightly from the Python builtin function, any (Python 2.7; Python 3.14)
 >>> v2Any([0,None,"", 5])
 5
 2.7: Unsupported Functions

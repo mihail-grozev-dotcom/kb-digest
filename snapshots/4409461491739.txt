@@ -202,16 +202,19 @@ Learn more: Language Selector Element
 7.4: Loop
 the Loop element is a hidden question that allows you to setup a series of questions or response options and pipe participants individually through them.
 Learn more: Loop Element
-7.5: Quota
+7.5: Marker
+The Marker element sets a marker on a participant's record as they move through the survey. You can reference the marker later in the survey to control logic.
+Learn more: Marker Element
+7.6: Quota
 The Quota element allows you to control participant flow by restricting the number of participants allowed through the survey.
 Learn more: Adding Quotas Using the Survey Editor
-7.6: Reusable Answer List
+7.7: Reusable Answer List
 The Reusable Answer List element allows you to save the response options you create within one survey element for use in other elements.
 Learn more: Reusable Answer List Element
-7.7: Skip
+7.8: Skip
 The Skip element allows you to move participants from one survey element to another element or target defined later in your project.
 Learn more: Skip Element
-7.8: Terminate
+7.9: Terminate
 The Terminate element screens out participants based on their responses to survey questions. This element is hidden from participants and appears only in the report.
 Learn more: Terminate Element
 8: Structural Elements

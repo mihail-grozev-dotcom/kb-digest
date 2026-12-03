@@ -39,6 +39,7 @@ error_list = "Traceback Error", "failed"
 success_list = "[0-9]* participants completed", "process completed"
 Note: Ad-hoc projects are included in 01projects.conf.
 Tip: When specifying a maxtime, it is important to have a fair idea of how long the process would normally take to run.
+Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview.
 2: Running cronwrap
 After creating a job / group, run cronwrap -c to make sure there are no errors in the config file. It is important to run this every time you make a change to ensure other jobs do not fail.
 ~/v2$ cronwrap -c

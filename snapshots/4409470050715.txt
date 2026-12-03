@@ -16,4 +16,10 @@ To add tags to an existing survey, click into the "Tags" field on the project pa
 To tag multiple projects at once, first check the boxes to the left of the desired project names in the Portal. Then click the tag icon and type in the name of the tag in the field provided.
 Once the tags are entered, select "Apply" to apply the tags to all selected projects.
 2: Removing Tags
-To remove tags from a project, select the project in the portal to open the project page. Then locate the tag you want to remove and click the 'x' for that tag.
+To remove a tag from a single project, select the project in the portal to open the project page. Then locate the tag you want to remove and select the 'x' for that tag. To remove a tag from all projects at once, see Managing Tags from the Company Page.
+3: Managing Tags from the Company Page
+Supervisors and Staff can view and manage all of the tags used in their company from the company page. To open the Project Tags page, select your company name or logo at the top left of the Portal, then select Project Tags in the left panel.
+Note: The Rename and Delete options are available with Compat 156+ (Python 3).
+The Project Tags page lists every tag in your company and the number of projects that use it. You can select a column heading to sort the list, and use the pagination controls at the bottom of the list to move between pages. Select a tag name or its count to open the Portal with a search for that tag applied.
+Renaming a tag: Select Rename for the tag, enter the new name, and select Apply. The tag is renamed on every project that uses it. Renaming a tag to the same name as another tag merges the tags.
+Deleting a tag: Select Delete for the tag, then select OK to confirm. The tag is removed from every project that uses it. To remove a tag from a single project instead, see 2: Removing Tags above.

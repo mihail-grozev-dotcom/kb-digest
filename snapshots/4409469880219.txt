@@ -1,6 +1,7 @@
 Title: Survey Transformation System
 Requires Decipher Cloud
 The Survey Transformation System allows you to run a script to modify survey content in reaction to completes or other events. It is similar to the transform command, but runs on the survey or quotas rather than actual participants. It also contains the Survey Database (surveyDB), which is a database tied to the survey itself rather than a specific participant.
+Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview.
 1: Survey Transformation
 1.1: Creating the Script
 To use the Survey Transformation System, you must first create a Python file with your script that can be called from your survey directory.
@@ -33,7 +34,7 @@ If you assign the .quota attribute to a cell, you must then save your changes. T
 For example:
 def run():
 newQuota = quota["/Overall/Male/Age1"]
-print newQuota.complete
+print(newQuota.complete)
 newQuota.quota = int(newQuota.quota) + 10
 save()
 The script above pulls information from the "Overall" quota sheet for males under the "Age1" group as defined by the quota markers. It then prints out the number of completes fitting that criteria. Finally, it increases the quota configuration to allow for 10 more participants and saves the change.
@@ -86,7 +87,7 @@ You can only clear data from a surveyDB when clearing all of the data from the s
 To edit data in a surveyDB, you should take advantage of the Survey Transformation System by running a Python file with strans in the shell:
 def run():
 count = survey.env['surveyDB'].get('counter', 0)
-print count
-If count > 0:
+print(count)
+if count > 0:
 survey.env['surveyDB']['counter'] = 0
 The above example uses survey.env['surveyDB'] just as you would use surveyDB in the survey.xml. It pulls the surveyDB counter into a variable called count and outputs the information. If the count variable has a value greater than 0, then it changes the value of the surveyDB counter to 0.

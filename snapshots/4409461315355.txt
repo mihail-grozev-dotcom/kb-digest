@@ -105,7 +105,7 @@ for col in cols:
 count = random.randint(0, 15)
 if (count):
 shapes = []
-for i in xrange(0, count):
+for i in range(0, count):
 x1 = random.randint(0, width)
 y1 = random.randint(0, height)
 x2 = random.randint(x1, width)
@@ -120,5 +120,6 @@ col.val = ""
 # imgmap_generateShapes(QUESTION.cols, IMAGE_HEIGHT, IMAGE_WIDTH)
 imgmap_generateShapes(Q1.cols, 449, 550)
 </exec>
+Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview.
 7: What's Next?
 Check out the Image Map Element document if you'd like to add this dynamic question style using the Survey Editor.

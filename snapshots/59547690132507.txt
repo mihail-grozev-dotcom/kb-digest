@@ -1,0 +1,18 @@
+Title: Marker Element
+The Marker element sets a marker on a participant's record as they move through the survey. You can reference the marker later in the survey to control logic, such as showing a block of questions only to flagged participants.
+To learn how to create a marker using XML, see Marker Tag: Set a Survey Marker.
+Note: Marker elements are not shown to participants.
+1: Adding a Marker Element
+To add a Marker element:
+In the Survey Editor, click + Element.
+Under Question Types, select Logic Elements, then select Marker.
+Click Add.
+2: Naming the Marker
+Enter the marker name in the field on the stage. The name saves automatically as you type.
+Marker names may contain only letters, numbers, and underscores.
+3: Setting a Marker Condition
+You can set a condition so the marker applies only to participants who meet specific criteria.
+In the options panel to the right of the staging area, click Show If to create a new condition or select an existing one. For more information on adding logic, see Adding Logic to a Question or Response Option.
+Once saved, the condition shows on the stage above the marker name.
+To delete or copy a Marker element, select it in the question tree, then select Delete Element or Duplicate Element from the context menu.
+Tip: To use the marker later in the survey, add a hasMarker() condition to another element, for example cond="hasMarker('new_marker_with_valid_name')" on a Block element or a Pipe. See Python Functions to learn more.

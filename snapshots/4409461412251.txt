@@ -32,7 +32,8 @@ Likewise, if we wanted to retrieve the fw-html datamap from the same survey with
 GET /api/v1/surveys/1f43/mysurvey123/datamap?format=fw-html&qa=0&layout=NewQuestion
 See Modifying the Survey Data Layout to learn more about data layouts.
 2: Using the Command Line
-To retrieve a datamap using the Command Line, first install the Decipher package on a Python 2.7 / 3.x capable system and enter your provisioned API key.
+To retrieve a datamap using the Command Line, first install the Decipher package on a Python 2.7 / 3.14 capable system and enter your provisioned API key.
+Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview.
 Once installed, you can run the following command to get a JSON datamap:
 beacon get surveys/selfserve/xxxx/yyyy/datamap format=json > out.json
 This command will generate the datamap and save it on the out.json file.
@@ -46,12 +47,12 @@ res = api.get('surveys/%s/datamap' % PATH, format='json')
 For example, if our survey path was "selfserve/123/4567", then we would use the following request to retrieve the datamap:
 res = api.get('selfserve/123/4567/%s/datamap' % PATH, format='json')
 The following example prints all question labels and variables under each question:
-print "There are %d questions" % len(res['questions'])
+print ("There are %d questions" % len(res['questions']))
 for q in res['questions']:
-print "Question label", q['qlabel']
-print " .. has %d variables" % len(q['variables'])
+print ("Question label", q['qlabel'])
+print (" .. has %d variables" % len(q['variables']))
 for v in q['variables']:
-print " %s" % v['label']
+print (" %s" % v['label'])
 4: Using Manual Retrieval
 The Decipher API uses simple HTTP requests. To retrieve a survey datamap this way, you would just need to include the server and API information along with the survey path, datamap resource, and preferred format in your GET request.
 Using the same example, if we wanted to retrieve the datamap for "selfserve/123/4567" in JSON, we would use the following GET request:

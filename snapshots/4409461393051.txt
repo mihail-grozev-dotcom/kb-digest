@@ -89,6 +89,7 @@ Survey.question.hottext.debug = true;
 \@endif
 Survey.question.hottext.setup($(this.label|js), jsexport);
 ]]></style>
+A DQ uses the same styles.xml file for both Python 2.7 and 3.14. If the DQ supports both compat 155 and lower and compat 156 and higher, its Python expressions, including @if and ${...}, must work in both Python versions. See Migrating Custom Resources to Python 3.
 Once called, jsexport lets you know exactly what rows, cols, and/or choices are being displayed in your question, along with information on any open-ended rows (e.g., openIndex, openName, openValue, etc.).
 In number or float questions, validation information will include minValue, maxValue, and ignoreValues.
 3.2.1: Output Structure

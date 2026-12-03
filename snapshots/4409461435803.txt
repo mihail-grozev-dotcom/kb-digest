@@ -1,14 +1,18 @@
 Title: Creating a Logic Node
 Requires Decipher Cloud
 This is a reference guide for creating logic nodes for use in the Logic Library. If you would like to learn more about logic nodes or how to use them in a survey, see Adding Logic Nodes Using the XML Editor.
-There are three different types of logic nodes: in-survey, planned, and periodic. Regardless of the type of logic node you are creating, all logic node code should be located inside of a logic.py file.
+There are three different types of logic nodes: in-survey, planned, and periodic. Regardless of the type of logic node you are creating, all logic node code should be located inside of a logic3.py (Compat 156 or higher) or logic.py (Compat 155 or lower) file. See Migrating Custom Resources to Python 3 for more information on the difference between logic.py and logic3.py.
+The same logic node version can support both Python 2 and 3, if both logic.py and logic3.py present. Make sure that the functionality is updated in both .py files. Alternatively, you may create a second version of the logic node to use with Python 3 (that is keep version 1 (v1 subdirectory) as Python 2 and make v2 Python 3).
 Note: Logic nodes are completely Python based, and creating them requires a basic understanding of object-oriented programming in Python and the Decipher Cloud Server Structure.
 1: Where to Put the Logic File
 Note: Once added to a shared folder, logic nodes can be loaded across all projects with access to that folder. To ensure proper functionality of all building tools and features, we recommend testing your logic node for errors within a sandbox company before moving it to lib/local or your company's selfserve folder.
-A logic node is contained entirely in a logic.py file which can be found or placed in the following locations:
+A logic node is contained entirely in a logic3.py (Compat 156 or higher) or logic.py (Compat 155 or lower) file which can be found or placed in the following locations:
 lib/local/lnname/v1: This location houses global logic nodes, which will apply to all companies on a server.
 selfserve/company directory/lib/lnname/v1: This location houses company and folder-specific logic nodes, which will apply to a single company on a server.
-lib/sys/lnname/v1: This location houses only Forsta-created standard logic nodes, which will apply server-wide.
+p3/lib/logic_nodes/: For servers with Python 3 enabled (Compat 156+), this location houses only Forsta-created standard logic nodes, which will apply server-wide.
+lib/sys/lnname/v1: For servers without Python 3 (without Compat 156+), this location houses only Forsta-created standard logic nodes, which will apply server-wide.
+For compat 156 and later, add logic3.py beside logic.py. Keep both files so surveys on earlier compat levels can continue to use the Python 2 implementation. A logic node without logic3.py is not available to compat 156 and later surveys.
+Apply future fixes and improvements to both files. For details, see Migrating Custom Resources to Python 3.
 Note: The sys folder is a version-controlled location where all standard Forsta-created Logic Nodes are stored and can only be accessed by Forsta staff.
 2: Configuring the Logic File
 At the beginning of your logic node, create a class with a name that matches the folder in which it's located. For example, if you are creating a logic node in a folder called "newnode", you would use the following:
@@ -130,7 +134,7 @@ from hermes.collect.logic import export_property
 Once a property has been set, you can use its function to call it. For example, to call the markerName property, you would write:
 <logic label="marker" uses="dmarker.1" />
 <exec>
-print marker.markerName
+print (marker.markerName)
 </exec>
 2.1.6: Builder
 The builder class allows the logic node to be displayed in the Survey Editor. It also contains additional variables to control how the Survey Editor reads the logic node.

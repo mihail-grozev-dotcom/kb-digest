@@ -2,6 +2,7 @@ Title: Attributes for Report Settings
 There are a variety of <survey> attributes that can be used to configure the behavior of both surveys and their questions across Decipher’s various tools and features.
 You can use the following attributes to control the various report settings for any Decipher survey:
 Note: Click to enlarge each image.
+Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview.
 Attribute
 Purpose
 Description
@@ -175,7 +176,7 @@ If flatShownEmpty="1" is specified, empty lines are shown in the downloaded data
 forceDataCharset
 Setting the Downloaded Data Character Set
 The forceDataCharset attribute allows you to convert data downloads contained within zip files from their default character set (typically UTF-8) to a new character set.
-Note: This attribute is used in very rare cases and you may find the available character sets on Python.org.
+Note: This attribute is used in very rare cases and you may find the available character sets on Python.org (Python 2.7; Python 3.14).
 fwoe
 Specifying OE Data to Include in Fixed-Width Files
 The fwoe attribute can be set to "text", "textarea", "other" or "" (blank) and controls which open-ended data appears in the data.

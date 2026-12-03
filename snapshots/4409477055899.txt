@@ -12,6 +12,7 @@ Return the error status "403" if there are any problems with validation (e.g., b
 Return the error status "404" if an invalid ID request is made
 Content should be encoded as UTF-8
 It is up to the you (the API provider) to determine if an API call is valid or not
+Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview.
 1: Function Descriptions & Parameters
 All of the API methods currently available are detailed below.
 Each API call starts with a base URL (e.g., http://client.server.com/api/provider) and adds on the lower-case name of the function (e.g., /questions).
@@ -691,7 +692,7 @@ app = Flask(__name__)
 def questions():
 # incoming request
 requestData = request.json
-print "RECEIVED:", requestData
+print ("RECEIVED:", requestData)
 # logic goes here
 # outgoing response example
 response = { "surveys" : [

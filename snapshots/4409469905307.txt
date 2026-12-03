@@ -5,6 +5,7 @@ Setup the design file.
 Setup the quota sheet.
 Copy the DCM question template into the survey.
 Modify the template according to your design requirements.
+Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview.
 1: Setting Up the Design File
 You will need to provide your own DCM design file. You can either create the design file yourself, or you can obtain one from a third party company specializing in statistical software (e.g., Sawtooth).
 Note: Forsta Support cannot generate DCM design files.
@@ -43,12 +44,12 @@ d["concepts"] = dcm_concepts
 return d
 #set persistent items, format: p.concept#_att#
 def setupDCMItems(d, vt, prefix="1"):
-print "***** STAFF ONLY *****"
-print "***** DCM Matrix *****"
-print "Version_Task: %s" % vt
+print ("***** STAFF ONLY *****")
+print ("***** DCM Matrix *****")
+print ("Version_Task: %s" % vt)
 for concept in d.get("concepts"):
 attributes = d[ "%s_c%s" % (vt,concept) ]
-print "Concept %s: %s" % (concept,attributes)
+print ("Concept %s: %s" % (concept,attributes))
 for i,attr in enumerate(attributes):
 p[ "concept%s_att%s" % (concept,i+1) ] = res[ "%s_att%s_level%s" % (prefix,i+1,attr) ]
 p[ "dcmLegend_att%s" % (i+1) ] = res[ "%s_legend%s" % (prefix,i+1) ]
@@ -60,7 +61,7 @@ Q1_dcm = setupDCMFile("design.dat")
 <number label="Q1_Version" size="3" optional="1" verify="range(1,5)" where="execute">
 <title>Q1 - DCM Version</title>
 <exec>
-print p.markers
+print (p.markers)
 for x in p.markers:
 if "/Q1_DCM/ver_" in x:
 Q1_Version.val = int(x.split("_")[-1])
@@ -250,7 +251,7 @@ Update the range (verify="range(1,5)") on the _version question to match the num
 <number label="Q1_Version" size="3" optional="1" verify="range(1,5)" where="execute">
 <title>Q1 - DCM Version</title>
 <exec>
-print p.markers
+print (p.markers)
 for x in p.markers:
 if "/Q1_DCM/ver_" in x:
 Q1_Version.val = int(x.split("_")[-1])
@@ -573,12 +574,12 @@ d["concepts"] = dcm_concepts
 return d
 #set persistent items, format: p.concept#_att#
 def setupDCMItems(d, vt, prefix="1"):
-print "***** STAFF ONLY *****"
-print "***** DCM Matrix *****"
-print "Version_Task: %s" % vt
+print ("***** STAFF ONLY *****")
+print ("***** DCM Matrix *****")
+print ("Version_Task: %s" % vt)
 for concept in d.get("concepts"):
 attributes = d[ "%s_c%s" % (vt,concept) ]
-print "Concept %s: %s" % (concept,attributes)
+print ("Concept %s: %s" % (concept,attributes))
 for i,attr in enumerate(attributes):
 p[ "concept%s_att%s" % (concept,i+1) ] = res[ "%s_att%s_level%s" % (prefix,i+1,attr) ]
 p[ "dcmLegend_att%s" % (i+1) ] = res[ "%s_legend%s" % (prefix,i+1) ]
@@ -590,7 +591,7 @@ Q24_dcm = setupDCMFile("design.dat")
 <number label="Q24_Version" size="3" optional="1" verify="range(1,50)" where="execute">
 <title>Q24 - DCM Version</title>
 <exec>
-print p.markers
+print (p.markers)
 for x in p.markers:
 if "/Q24_DCM/ver_" in x:
 Q24_Version.val = int(x.split("_")[-1])

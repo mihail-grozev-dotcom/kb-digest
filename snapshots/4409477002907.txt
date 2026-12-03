@@ -1,5 +1,6 @@
 Title: Adding a Typing Tool or Segmentation Algorithm
 The following article describes how to implement a typing tool or segmentation algorithm in a Decipher survey. This method is commonly used with Fisher's linear discriminant analysis and ran against a Single Select Grid Element.
+Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview.
 1: Preparing the Design File
 First, you must prepare the typing tool’s design file. The design file for the typing tool must be a tab-delimited file containing the tool’s segments as columns and coefficients as rows, with the constant for the algorithm as the last row. Once you have created the file, save it as "algorithm.dat" and upload it to the project's “System File (root)” location using the File Manager.
 An example file can be downloaded here for reference.
@@ -47,7 +48,7 @@ Note: Setting “Where” to execute will hide the question so that it is only s
 Typing tools are calculated using the Single Select Grid question you added earlier (see section 3 above). To add the calculation, insert a new Exec element before the Raw Score question you created earlier (see section 4 above). Then enter the following in the text box:
 #Participant Answers Mapped
 p.resp_answers = [ row.map(c1=1, c2=2, c3=3, c4=4, c5=5) for row in QALG.rows ]
-print "Participant Answers: %s" % p.resp_answers
+print ("Participant Answers: %s" % p.resp_answers)
 #Populate the Raw Calculations
 for i,x in enumerate(algorithmRaw(p.resp_answers, myalg)):
 QALG_RAW.rows[i].val = str(x)

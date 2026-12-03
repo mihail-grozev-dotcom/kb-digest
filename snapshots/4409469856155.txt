@@ -1,6 +1,7 @@
 Title: Decipher Technology: Python
 The Decipher platform is written almost entirely in the Python programming language.
 The language is powerful, open-source, easy to learn, and has an effective approach to object-oriented programming. Python's dynamic typing and interpreted nature makes it an ideal and flexible language for creating surveys.
+Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview.
 If you are new to Python or would like to learn more, you can find a variety of free coding tutorials at Codecademy.com.
 1: When is Python Used?
 As a programmer, you will use Python often to:
@@ -41,10 +42,10 @@ row_items = []
 for eachRow in question.rows:
 count += 1
 row_items.append(eachRow.text)
-print "There are", count, "rows in", question.label
+print("There are", count, "rows in", question.label)
 def print_items(items):
 for i in items:
-print i
+print(i)
 print_items(row_items)
 </exec>
 <radio label="Q1">
@@ -59,7 +60,7 @@ Python Statement Example
 The code above would show the following to someone testing the survey:
 Note: The green box reflects the printed statements in the <exec> block. This is used for debugging purposes only and will not appear in the actual survey.
 This code uses several Python statements to accumulate the number of rows in "Q1" and print each row's text value. There are many ways to control the flow of instructions.
-See Python.org to learn more about the Control Flow tools.
+See Python.org (Python 2.7; Python 3.14) to learn more about the Control Flow tools.
 2.3: Python Logic Operators
 Use Python operators to add logic to your surveys. For example:
 <exec cond="Q1.ival gt 5 or (Q2.r1.ival gt Q2.r2.ival)">
@@ -180,11 +181,11 @@ while
 yield
 3: Additional Resources
 The official Python documentation page is a great resource for all Python-related questions:
-The Python Tutorial
-The Python Language Reference
-Lexical Analysis
-Data Model
-Compound Statements
+The Python Tutorial (Python 2.7; Python 3.14)
+The Python Language Reference (Python 2.7; Python 3.14)
+Lexical Analysis (Python 2.7; Python 3.14)
+Data Model (Python 2.7; Python 3.14)
+Compound Statements (Python 2.7; Python 3.14)
 Here are some other great resources for learning Python:
 Codecademy
 Google's Python Class

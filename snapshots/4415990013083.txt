@@ -2,6 +2,7 @@ Title: Managing Data with the Transform Command
 You can use the transform command to quickly access and modify your survey data with Python code.
 See Managing Data with the Tab Import Script for information on modifying data using external data files.
 Note: The transform command is meant to edit real data. Do not modify virtual data using the transform command.
+Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview.
 1: Preparing a Python File
 To modify your survey data using transform, you first need to create a Python file (e.g. "somefile.py") containing your transformation code. This code can include a variable, marker, and status modifications, and instructions as well for removing or replacing an entire record.
 1.1: Modifying Variables
@@ -36,4 +37,4 @@ Once run, you will be given a summary of the changes and prompted to continue be
 3: Additional Considerations
 Similar to the Tab Import script, transform makes a backup to the data/old-results/ directory.
 If using the -t switch, you can also use a script to create your own customized output file. For example:
-transform -t . 'print "uuid = %s, status = %s" % (uuid, status)'
+transform -t . 'print ("uuid = %s, status = %s" % (uuid, status))'

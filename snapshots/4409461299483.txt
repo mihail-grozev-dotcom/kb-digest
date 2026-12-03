@@ -1,6 +1,7 @@
 Title: Basic and Advanced Randomization
 When asking participants to evaluate multiple brands or attributes, it is good practice to randomize your response set to avoid introducing order bias. To ensure that a participant's survey experience is consistent across multiple questions with the same response set, you might also want to force those responses to appear in the same order as they were first shown to that participant.
 You can use the shuffle and randomize attributes to automatically randomize survey questions and responses. Additionally, you can use the order attribute to track the order in which those items appear within your survey and specify a new ordering scheme, if desired.
+Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview.
 1: Randomizing Response Options
 To randomize a question's response options, add the shuffle attribute to the question tag, specifying rows, cols, choices, or groups.
 <checkbox label="Q1" atleast="1" shuffle="rows">
@@ -95,7 +96,7 @@ Q1.rows.order = [1, 2]
 "r2", "r3", "r1", "r4"
 Q1.rows.order = Q1.rows.order
 Random (unnecessary)
-Q1.rows.order = random.sample(xrange(4), 4)
+Q1.rows.order = random.sample(range(4), 4)
 Random (unnecessary)
 random.shuffle(Q1.rows.order)
 Random (unnecessary)

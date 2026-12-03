@@ -1,5 +1,6 @@
 Title: Decipher Clips Installation
 Forsta offers programming "CLIPS" designed to help with building Decipher surveys in a few select text editors. The CLIPS allow you to convert a text-based questionnaire to an XML document that can then be uploaded to the Decipher XML Editor.
+Note: The Python installation steps below describe the local CLIPS tools, not the survey's Python version. Python 3.14 survey functionality requires Compat 156 or higher; surveys using Compat 155 or earlier continue to use Python 2.7.
 Decipher CLIPS are available for the following text editors:
 Sublime Text
 NoteTab

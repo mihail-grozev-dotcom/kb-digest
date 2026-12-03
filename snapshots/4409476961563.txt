@@ -19,6 +19,7 @@ For example:
 <suspend/>
 All <pipe> elements must specify cond="1" for the last <case> element. This will be the default case to use when all others evaluate to False. In the example above, "c3" will be referenced only when Q1 is 0.
 A Single Select question is generated in the report containing each possible case and the last case referenced for each participant.
+Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview.
 1: Attributes
 The <pipe> element has access to the following attributes:
 label
@@ -107,7 +108,7 @@ In the example below, a quota is called to immediately assign one of three rando
 <quota label="ConceptPicker" sheet="concept"/>
 <radio label="vConcept" optional="0" where="execute">
 <exec>
-for x in xrange(3):
+for x in range(3):
 if hasMarker('concept_{}'.format(x+1)):
 vConcept.val = x
 </exec>
@@ -141,12 +142,12 @@ The code above uses the <pipe> element to produce the following result if assign
 4: Learn more
 Learn about the Piping Tool if you are using the Survey Editor.
 Learn about the Resource tag, another great element that can be combined with the <pipe> element to produce dynamic content.
-For example, we can rewrite the example above using a <res> and <pipe> element to achieve the same effect with lesser lines of code.
-Tip: Instead of repeating the same content for each case, you can write it once using a <res> element and use the built-in Python function, format, to replace only the changing parts (e.g., the concept number).
+For example, you can rewrite the example above using a <res> and <pipe> element to achieve the same effect with lesser lines of code.
+Tip: Instead of repeating the same content for each case, you can write it once using a <res> element and use the built-in Python function, format (Python 2.7; Python 3.14), to replace only the changing parts (for example, the concept number).
 <quota label="ConceptPicker" sheet="concept"/>
 <radio label="vConcept" optional="0" where="execute">
 <exec>
-for x in xrange(3):
+for x in range(3):
 if hasMarker('concept_{}'.format(x+1)):
 vConcept.val = x
 </exec>

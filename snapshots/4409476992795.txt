@@ -28,18 +28,19 @@ While the following style can apply to a or question.
 This tag should be set to dev (still in development), testing (ready for testing), live (in production), or closed (style is obsolete and replaced for all compat levels). For example, according to the below, the DQ is currently live and available for use:
 <state>live</state>
 1.3: compat
-This tag designates which survey compat levels this style works with. If omitted, the style is compatible with everything; otherwise, it will be set to a compat level to require use in at least that compat. For example, for compatibility with compat 114+, the compat should be:
-<compat>114</compat>
+This tag designates which survey compat levels this style works with. If omitted, the style is compatible with everything; otherwise, it will be set to a compat level to require use in at least that compat. You will still need to verify that your code can run on that compat level. For example, for compatibility with compat 144+, the compat should be:
+<compat>144</compat>
 If a DQ is only compatible within a range of levels, this can be specified as well. For example, the below will allow use in at least compat 111, but in no more than compat 112:
 <compat>111-112</compat>
 1.4: supports
-This tag declares what unusual question features this style works with via a comma-separated list of these items. If this tag is not set, the style cannot be applied to a question with those attributes. For example, the code from the Star Rating DQ below shows that this DQ will work with the noanswer, open, surveydisplay, and listdisplay question features:
+This tag declares which unusual question features this style supports through a comma-separated list. If this tag is not set, the style cannot be applied to a question with those attributes. For example, the code from the Star Rating DQ below shows that this DQ will support the noanswer, open, surveydisplay, and listdisplay question features:
 <supports>noanswer, open, surveydisplay, listdisplay</supports>
 Here is a list of the most common question features you might see in this tag:
 noanswer -- style understands <noanswer> elements
 fused -- style can be used in merged questions (using below=, rightOf= -- either as merger or to be merged)
 open -- rows or columns in the question can have open="1" set
 nojavascript -- usable without Javascript (when requires="" is set on the survey.xml)
+The supports element can also include Python tokens. These tokens control which compat ranges show the DQ. For more information, see Migrating Custom Resources to Python 3.
 1.5: require
 This tag forces certain values on attributes. For example, the code below means a question using this style must have grouping="rows" set:
 <require name="grouping">rows</require>

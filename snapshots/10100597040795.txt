@@ -1,10 +1,11 @@
 Title: Adding Quotas Using the XML Editor
 Important: To avoid additional charges from oversampling, we recommend adding quotas for all surveys with purchased sample.
-This document describes the process for adding quotas to a survey using the XML Editor. Using the Survey Editor? Learn more about the Quota Element.
+Tip: This document describes the process for adding quotas to a survey using the XML Editor. Using the Survey Editor? Learn more about the Quota Element.
 Quotas are often used by researchers to obtain a sample of participants that is statistically significant to the population that they are analyzing. They are also used to track and monitor the number of qualified completes in a survey.
 The quotas for any given project can be viewed in the "Quotas" tab of the Response Summary.
 If quotas are used to target a sample of a specific size, then quota limits can be set to prevent an excess number of qualified completes for any given participant group. On the other hand, if quotas are only used to monitor the number of completes for a given category, then quota limits can be set to infinite.
 When a quota is called for a participant, that participant must fall into a quota bucket to continue the survey. If a participant does not qualify for a quota bucket, they are terminated and a special marker named "NQ" is set.
+Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview.
 1: The Quota System
 Quotas are created using Excel spreadsheets. For example, a simple gender quota may look like the following:
 A
@@ -713,7 +714,7 @@ With the quotas specified above uploaded to our project's directory, we can call
 <radio label="vConcept" where="execute">
 <title>HIDDEN: Assigned Concept</title>
 <exec>
-for x in xrange(3):
+for x in range(3):
 if hasMarker('Concept_{}'.format(x+1)):
 vConcept.val = x
 break
@@ -774,7 +775,7 @@ Since we are choosing multiple concepts to display, we need to update our hidden
 <checkbox label="vConcept" exactly="2" shuffle="rows" where="execute">
 <title>HIDDEN: Assigned Concept</title>
 <exec>
-for x in xrange(3):
+for x in range(3):
 if hasMarker('Concept_{}'.format(x+1)):
 vConcept.rows[x].val = 1
 </exec>
@@ -1202,7 +1203,7 @@ For example:
 /general/Male
 /concepts/Female/Age_2/Concept_1
 If a marker is a "plus" marker, then the name of the marker by itself will also exist in the set of markers (e.g., "Concept_1").
-Markers are stored in the persistent list, p.markers. For instance, you can print p.markers to see all of the markers assigned or check if a marker exists in this list with "/general/Female" in p.markers.
+Markers are stored in the persistent list, p.markers. For instance, you can print(p.markers) to see all of the markers assigned or check if a marker exists in this list with "/general/Female" in p.markers.
 In the "Markers" report located in the "Other Reports.." found in Report (2010), you can see all of the markers currently assigned for a project (e.g., https://v2.decipherinc.com/report/se...1234?markers=1).
 You can also access information about quota marker limits from within the survey.
 For example:

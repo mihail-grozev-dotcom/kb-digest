@@ -8,12 +8,14 @@ In order to create or edit a DQ, you will first need to understand what files ar
 The meta.xml file contains the rules for your DQ, such as setup restrictions, Builder menu support, question types, templates, compat levels, and required question attributes.
 1.2: styles.xml
 The styles.xml file is an XML file that is very similar to your survey.xml file, but it can only house style definitions for the DQ, containing <style>, <stylevar> and <include> tags. When a DQ style is applied to a question, this file overrides the existing XML style for it and these tags are effectively inserted as if they were specified within the question or globally.
+The same styles.xml file is used with both Python 2.7 and 3.14. If a DQ supports both compat 155 and lower and compat 156 and higher, its Python expressions in styles.xml must work in both versions. See Migrating Custom Resources to Python 3.
 1.3: Static Folder
 The static folder stores any external static files that are necessary for and private to the DQ style (e.g., CSS or JavaScript files).
 1.4: res.xml
 The res.xml file contains custom language resource overrides for the DQ will be stored in here (e.g., what system error messages will be changed).
-1.5: code.py
-Some DQ's may also contain a code.py file. The code.py file allows for the application of some onLoad functions whenever the DQ is used, and is limited to Forsta-created system DQ's.
+1.5: code3.py / code.py
+Some DQ's may also contain a code3.py (Compat 156 or higher) or code.py (Compat 155 or lower) file. The code3.py (Compat 156 or higher) or code.py (Compat 155 or lower) file allows for the application of some onLoad functions whenever the DQ is used, and is limited to Decipher-created system DQs.
+For details, see DQ Style Configuration (meta.xml) and Migrating Custom Resources to Python 3.
 1.6: Examples
 Click here to download example files for a blank DQ.
 2: Where to Put DQ Files or Find Existing DQ's

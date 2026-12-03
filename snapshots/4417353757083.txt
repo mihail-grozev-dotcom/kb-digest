@@ -7,6 +7,7 @@ Copy the MaxDiff - indices method template into your survey.
 Modify the template according to your design requirements.
 Before starting the steps in this document, you should double-check to confirm that the data set is in the "Indices" format. With the "Indices" method, a design file with twelve attributes where only four are shown creates a data file that indicates which item from the entire list of attributes was selected.
 In the "Alternatives" method, the data file that is created shows values 1-4 and indicates which attribute of those four was selected. If you want to create a MaxDiff question with the "Alternatives" method instead, see Creating a MaxDiff Question - Alternatives Method.
+Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview.
 1: Setting Up the Design
 You need to provide your own MaxDiff design file. You can either create the design file yourself, or you can obtain one from a third party company specializing in statistical software (e.g., Sawtooth).
 Note: Forsta Support cannot generate MaxDiff design files.
@@ -60,17 +61,17 @@ for r in question.rows:
 if r.o.label.strip("item") not in items:
 r.disabled = True
 question.rows.order = [ item_index[i] for i in items ]
-print "*****STAFF ONLY*****"
-print "Version_Task: %s" % vt
+print ("*****STAFF ONLY*****")
+print ("Version_Task: %s" % vt)
 for i in range(len(items)):
-print "Item %s: %s" % (i+1,items[i])
+print ("Item %s: %s" % (i+1,items[i]))
 </exec>
 <exec when="init">Q1_md = setupMaxDiffFile("md_design.dat")</exec>
 <quota label="Q1_quota" overquota="noqual" sheet="Q1_Maxdiff"/>
 <number label="Q1_Version" size="3" optional="1" verify="range(1,16)" where="execute">
 <title>Q1 - MaxDiff Version</title>
 <exec>
-print p.markers
+print (p.markers)
 for x in p.markers:
 if "/Q1_Maxdiff/ver_" in x:
 Q1_Version.val = int(x.split("_")[-1])
@@ -236,10 +237,10 @@ for r in question.rows:
 if r.o.label.strip("item") not in items:
 r.disabled = True
 question.rows.order = [ item_index[i] for i in items ]
-print "*****STAFF ONLY*****"
-print "Version_Task: %s" % vt
+print ("*****STAFF ONLY*****")
+print ("Version_Task: %s" % vt)
 for i in range(len(items)):
-print "Item %s: %s" % (i+1,items[i])
+print ("Item %s: %s" % (i+1,items[i]))
 This is the function (setupMaxDiffItemsI) that is called if you are using the "Indices" data format. It takes in three values, the string corresponding to the items you are going to show in the dictionary that was created (e.g., "v3_t1"), the question to apply the function to (e.g., Q1), and the string representing the parent label.
 Since this section is for informational purposes only, you do not need to update this code.
 Tip: This function prints helpful debugging information in the participant testing environment. You must be logged in to Decipher to see this.
@@ -258,7 +259,7 @@ Update the range on the "_version" question to match the number of versions in t
 <number label="Q1_Version" size="3" optional="1" verify="range(1,16)" where="execute">
 <title>Q1 - MaxDiff Version</title>
 <exec>
-print p.markers
+print (p.markers)
 for x in p.markers:
 if "/Q1_Maxdiff/ver_" in x:
 Q1_Version.val = int(x.split("_")[-1])
@@ -401,17 +402,17 @@ for r in question.rows:
 if r.o.label.strip("item") not in items:
 r.disabled = True
 question.rows.order = [ item_index[i] for i in items ]
-print "*****STAFF ONLY*****"
-print "Version_Task: %s" % vt
+print ("*****STAFF ONLY*****")
+print ("Version_Task: %s" % vt)
 for i in range(len(items)):
-print "Item %s: %s" % (i+1,items[i])
+print ("Item %s: %s" % (i+1,items[i]))
 </exec>
 <exec when="init">Q24_md = setupMaxDiffFile("design.dat")</exec>
 <quota label="Q24_quota" overquota="noqual" sheet="Q24_Maxdiff"/>
 <number label="Q24_Version" size="3" optional="1" verify="range(1,10)" where="execute">
 <title>Q24 - MaxDiff Version</title>
 <exec>
-print p.markers
+print (p.markers)
 for x in p.markers:
 if "/Q24_Maxdiff/ver_" in x:
 Q24_Version.val = int(x.split("_")[-1])

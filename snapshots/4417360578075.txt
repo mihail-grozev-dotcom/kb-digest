@@ -9,6 +9,7 @@ Optionally, paste the MaxDiff virtual question template into your survey.
 Optionally, modify the MaxDiff virtual code template.
 Before starting the steps in this document you should double-check to confirm that the data set is in the "Alternatives" format. With the "Alternatives" method, a design file with twelve attributes where only four are shown creates a data file that consists of values 1 - 4. This indicates which attribute position of those shown was selected.
 In the "Indices" method, the data file indicates which item from the entire list of attributes was selected. If you want to create a MaxDiff question with the "Indices" method instead, see Creating a MaxDiff Question - Indices Method.
+Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview.
 1: Setting up the Design
 You need to provide your own MaxDiff design file. You can either create the design file yourself, or you can obtain one from a third party company specializing in statistical software (e.g., Sawtooth).
 Note: Forsta Support cannot generate MaxDiff design files.
@@ -65,11 +66,11 @@ d = {}
 return d
 def setupMaxDiffItemsA(d, vt, question, parentLabel):
 items = d[vt]
-print "*****STAFF ONLY*****"
-print "Version_Task: %s" % vt
+print ("*****STAFF ONLY*****")
+print ("Version_Task: %s" % vt)
 for r in question.rows:
 r.text = res[ "%s_mditem%s" % (parentLabel, items[r.index]) ]
-print "Item %s: %s" % (r.index+1, items[r.index])
+print ("Item %s: %s" % (r.index+1, items[r.index]))
 </exec>
 <exec when="init">Q1_md = setupMaxDiffFile("md_design.dat")</exec>
 <res label="Q1_mditem1">Item 1</res>
@@ -91,7 +92,7 @@ print "Item %s: %s" % (r.index+1, items[r.index])
 <number label="Q1_Version" size="3" optional="1" verify="range(1,16)" where="execute">
 <title>Q1 - MaxDiff Version</title>
 <exec>
-print p.markers
+print (p.markers)
 for x in p.markers:
 if "/Q1_MaxDiff/ver_" in x:
 Q1_Version.val = int(x.split("_")[-1])
@@ -242,11 +243,11 @@ This is the beginning of your MAXDIFF class. It takes in the name of your design
 Note: This section is for informational purposes only, you do not need to update this code.
 def setupMaxDiffItemsA(d, vt, question, parentLabel):
 items = d[vt]
-print "*****STAFF ONLY*****"
-print "Version_Task: %s" % vt
+print ("*****STAFF ONLY*****")
+print ("Version_Task: %s" % vt)
 for r in question.rows:
 r.text = res[ "%s_mditem%s" % (parentLabel, items[r.index]) ]
-print "Item %s: %s" % (r.index+1, items[r.index])
+print ("Item %s: %s" % (r.index+1, items[r.index]))
 This is the function (setupMaxDiffItemsA) that is called if you are using the "Alternatives" data format. It takes in 4 values, the string corresponding to the items you are going to show in the dictionary that was created (e.g. "v3_t1"), the question to apply the function to (e.g. Q1), and the string representing the parent label.
 Tip: This function prints helpful debugging information in the participant testing environment. You must be logged in to Decipher to see this.
 2.3: Updating the Design File Name
@@ -294,7 +295,7 @@ Update the range on the "_version" question to match the number of versions in t
 <number label="Q1_Version" size="3" optional="1" verify="range(1,16)" where="execute">
 <title>Q1 - MaxDiff Version</title>
 <exec>
-print p.markers
+print (p.markers)
 for x in p.markers:
 if "/Q1_MaxDiff/ver_" in x:
 Q1_Version.val = int(x.split("_")[-1])
@@ -388,11 +389,11 @@ d = {}
 return d
 def setupMaxDiffItemsA(d, vt, question, parentLabel):
 items = d[vt]
-print "*****STAFF ONLY*****"
-print "Version_Task: %s" % vt
+print ("*****STAFF ONLY*****")
+print ("Version_Task: %s" % vt)
 for r in question.rows:
 r.text = res[ "%s_mditem%s" % (parentLabel, items[r.index]) ]
-print "Item %s: %s" % (r.index+1, items[r.index])
+print ("Item %s: %s" % (r.index+1, items[r.index]))
 </exec>
 <exec when="init">Q24_md = setupMaxDiffFile("design.dat")</exec>
 <res label="Q24_mditem1">Traditional</res>
@@ -411,7 +412,7 @@ print "Item %s: %s" % (r.index+1, items[r.index])
 <number label="Q24_Version" size="3" optional="1" verify="range(1,10)" where="execute">
 <title>Q24 - MaxDiff Version</title>
 <exec>
-print p.markers
+print (p.markers)
 for x in p.markers:
 if "/Q24_MaxDiff/ver_" in x:
 Q24_Version.val = int(x.split("_")[-1])

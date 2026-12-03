@@ -9,9 +9,10 @@ Validate Tag: Custom Data Quality Checks
 Python is the basis for the advanced scripting in Decipher. Many functions have been transferred and pre-coded into survey attributes and included in the standard Decipher library. However, Python can be used to create custom functionality as needed within a survey.
 Decipher Technology: Python
 Python Expressions
-Python Functions
-Python Tutorial
+Python Functions (Python 2.7; Python 3.14)
+Python Tutorial (Python 2 ; Python 3.14)
 Secure Surveys Overview
+Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview.
 3: Survey Attributes
 Many typical tasks within a survey have been pre-coded into a attribute library, making it easy to create questions and functionality without the need to custom script solutions. Some of these are explained below.
 Overview of the Survey Tag and Quick Links

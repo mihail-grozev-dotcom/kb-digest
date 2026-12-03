@@ -30,6 +30,7 @@ state="dev">
 <suspend/>
 </survey>
 Listed below is every attribute available for the <survey> element along with its type and a brief description of what it modifies. Click any attribute for a more detailed description.
+Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview.
 1: Attributes for Project Settings
 Click on an attribute for more information:
 Attribute
@@ -311,7 +312,7 @@ bool
 Shows empty lines in the Flat Form OE data export.
 forceDataCharset
 string
-Changes downloaded data character encoding.
+Changes downloaded data character encoding (Python 2.7; Python 3.14).
 fwoe
 set
 Specifies the OE data to show in fixed-width files (can be set to text, other, or textarea).

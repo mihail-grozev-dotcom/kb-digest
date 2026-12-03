@@ -296,7 +296,7 @@ The concept randomization order is tracked in a hidden question.
 The randomization order for the main loop is set as Concept_Loop.
 The concept format is specified using a <res> tag.
 The main loop to cycle through each concept is created.
-The built-in Python function, format, is used.
+The built-in Python function, format (Python 2.7; Python 3.14), is used.
 <quota label="Quota_Order" overquota="noqual" sheet="concept_order"/>
 <radio
 label="vConcept_Order"

@@ -1,7 +1,7 @@
 Title: Marker Tag: Set a Survey Marker
 The <marker> element is used to set markers in a survey. Setting a marker using the <marker> element is equivalent to using the setMarker function in an <exec> element.
-In contrast to the <exec> approach, the <marker> element can be easily identified (but can not be edited) within the Survey Editor.
-Note: You can check if a marker exists by using the hasMarker(...) function. (e.g., hasMarker('my_marker')). See Python Functions to learn more.
+In contrast to the <exec> approach, the <marker> element can be identified within the Survey Editor. You can also add and edit markers in the Survey Editor using the Marker Element.
+Note: You can check if a marker exists by using the hasMarker(...) function (for example, hasMarker('my_marker')). See Python Functions to learn more.
 1: Attributes
 The <marker> element utilizes the following syntax:
 <marker name="my_marker" cond="Q1.r1" />

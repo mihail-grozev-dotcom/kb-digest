@@ -6,6 +6,14 @@ Release
 Compat
 Changes
 Impact
+M56
+156
+Runs surveys using compat="156" or later on Python 3.14 instead of Python 2.7.
+New features and noncritical fixes target compat 156 and higher; earlier supported levels receive critical fixes only.
+Existing surveys are not converted automatically. Review and update survey code and custom dynamic questions, logic nodes, and hooks, then test a separate copy before upgrading a live survey.
+Requires Delphi data and removes support for some legacy features.
+Rollout begins December 2, 2026. Confirm availability on your server before upgrading.
+Learn More: Compat 156 (Python 3.14) Overview
 M55
 155
 Includes updates to several Dynamic Question versions, along with upgrades to jQuery and jQuery UI within the Participant View, helping to improve overall performance and compatibility.

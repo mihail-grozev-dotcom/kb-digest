@@ -1,7 +1,8 @@
 Title: Python Expressions
 1: Overview
-Be sure to read about Python syntax before diving into this document.
+Tip: Be sure to read about Python syntax before diving into this document.
 All survey objects (i.e. elements with a label) have numerous variables and attributes that are accessible anywhere Python code can be written. Using the dot operator (e.g. question.attribute), you can get or set values for these objects within <exec> and <virtual> elements, or inside the cond attribute.
+Note: Python 3.14 survey functionality requires Compat 156 or higher. Surveys using Compat 155 or earlier continue to use Python 2.7. Review and test code for your survey's Python version. To learn more about the Compat 156 upgrades, see Compat 156 (Python 3.14) Overview.
 For example:
 <radio label="Q1" optional="0">
 <title>Please select one:</title>
@@ -12,25 +13,25 @@ For example:
 </radio>
 <suspend/>
 <exec>
-print Q1
-print Q1.label
-print Q1.title
-print Q1.val
-print Q1.selected
-print Q1.selected.label
-print Q1.selected.index
-print Q1.selected.text
-print Q1.r2
-print Q1.r2.label
-print Q1.r2.index
-print Q1.r2.text
+print(Q1)
+print(Q1.label)
+print(Q1.title)
+print(Q1.val)
+print(Q1.selected)
+print(Q1.selected.label)
+print(Q1.selected.index)
+print(Q1.selected.text)
+print(Q1.r2)
+print(Q1.r2.label)
+print(Q1.r2.index)
+print(Q1.r2.text)
 </exec>
 <html label="Q1_REPORT" where="survey" cond="Q1.val != None">
 <p>You selected [pipe: Q1]</p>
 <p>You selected ${Q1.selected.text}</p>
 <p>You selected ${Q1.rows[Q1.val].text}</p>
 </html>
-The print command will only be seen by those who are logged in.
+Tip: The print() function will only be seen by those who are logged in.
 The code above generates the following results when "r2" is selected:
 This document will cover the various methods available to you for two different kinds of survey objects: question objects and cell objects.
 A question object is the base class for any survey element that collects data (e.g. <radio>, <select>, <checkbox>, <number>, <float>, <text> and <textarea>). A cell object is a child of the question object (e.g. <row>, <col> and <choice>).
@@ -79,16 +80,16 @@ Access a question's child element (e.g. row, col, choice) using the child's labe
 </radio>
 <suspend/>
 <exec>
-print "Q10.r1:", Q10.r1
-print "Q10.r2:", Q10.r2
-print "Q10.r3:", Q10.r3
-print "Q10.c1:", Q10.c1
-print "Q10.c2:", Q10.c2
-print "Q10.c3:", Q10.c3
-print "Q10.r1.c1:", Q10.r1.c1
-print "Q10.r1.c2:", Q10.r1.c2
-print "Q10.c1.r1:", Q10.c1.r1
-print "Q10.c2.r1:", Q10.c2.r1
+print("Q10.r1:", Q10.r1)
+print("Q10.r2:", Q10.r2)
+print("Q10.r3:", Q10.r3)
+print("Q10.c1:", Q10.c1)
+print("Q10.c2:", Q10.c2)
+print("Q10.c3:", Q10.c3)
+print("Q10.r1.c1:", Q10.r1.c1)
+print("Q10.r1.c2:", Q10.r1.c2)
+print("Q10.c1.r1:", Q10.c1.r1)
+print("Q10.c2.r1:", Q10.c2.r1)
 </exec>
 Given the following selections to Q10:
 These results are printed on the following screen:
@@ -111,7 +112,7 @@ The rows attribute returns a list containing the question's row objects. This is
 <exec>
 for eachRow in Q10.rows:
 eachRow.val = eachRow.text
-print [r.label for r in Q10.rows]
+print([r.label for r in Q10.rows])
 </exec>
 <row label="r1">Row 1</row>
 <row label="r2">Row 2</row>
@@ -166,9 +167,9 @@ The code above produces the following result:
 2.10: title
 The title attribute returns the question's title.
 <exec>
-print Q10.title
+print(Q10.title)
 Q10.title = "Please select many:"
-print Q10.title
+print(Q10.title)
 </exec>
 <checkbox label="Q10" atleast="1">
 <title>Please select at least 1:</title>
@@ -196,10 +197,10 @@ Use the ival attribute for number/float questions to return 0 instead of None.
 <text label="Q4" title="Enter some text:"/>
 <suspend/>
 <exec>
-print Q1.val
-print Q2.val
-print Q3.val
-print Q4.val
+print(Q1.val)
+print(Q2.val)
+print(Q3.val)
+print(Q4.val)
 </exec>
 The code above produces the following result:
 2.12: unsafe_val
@@ -209,8 +210,8 @@ label="Q1">
 <title>Enter some text:</title>
 </text>
 <exec>
-print Q1.val
-print Q1.unsafe_val
+print(Q1.val)
+print(Q1.unsafe_val)
 </exec>
 The code above produces the following result:
 Important: Make sure you never output the original text into HTML through any means.
@@ -226,10 +227,10 @@ Tip: The ival attribute is best applied to <number> and <float> questions.
 </number>
 <suspend/>
 <exec>
-print Q10.r1.val
-print Q10.r1.ival
-print Q10.r2.val
-print Q10.r2.ival
+print(Q10.r1.val)
+print(Q10.r1.ival)
+print(Q10.r2.val)
+print(Q10.r2.ival)
 </exec>
 The code above produces the following result:
 2.14: atmost, atleast, exactly, points, amount
@@ -249,21 +250,15 @@ You can set these attributes dynamically for each participant.
 </number>
 The code above generates the following results:
 Errors shown for demonstration purposes.
-2.15: _q
-The _q attribute is very special. Use this attribute to access the question object directly for doing advanced tasks.
-NEVER EVER use _q to set or modify anything. This should only be used for read-only tasks.
-print Q10._q.optional
-HINT: print dir(Q10._q)
-This attribute is not supported in SECURE surveys. For SECURE surveys use the o attribute.
-2.16: o
+2.15: o
 The o attribute is very special. Use this attribute to access the question object directly for doing advanced tasks.
 NEVER EVER use o to set or modify anything. This should only be used for read-only tasks.
-print Q10.o.optional
-2.17: displayed
+print(Q10.o.optional)
+2.16: displayed
 The displayed attribute returns True (the question will be displayed in the survey) if the question is not disabled (disabled="1") and its cond"..." is True. where="..." is not considered by the displayed attribute and could affect if the question is actually displayed.
 <exec>
-print Q10_1.displayed
-print Q10_2.displayed
+print(Q10_1.displayed)
+print(Q10_2.displayed)
 </exec>
 <text label="Q10_1" title="Enter some text:" cond="1" />
 <text label="Q10_2" title="Enter some text:" cond="0" />
@@ -299,9 +294,9 @@ The text attribute returns the cell's text/title.
 <row label="r3">Thing 3</row>
 </radio>
 <exec>
-print Q10.r1.text # prints "Row 1"
-print Q10.r2.text # prints "Item 2"
-print Q10.r3.text # prints "Thing 3"
+print(Q10.r1.text) # prints "Row 1"
+print(Q10.r2.text) # prints "Item 2"
+print(Q10.r3.text) # prints "Thing 3"
 </exec>
 3.4: map
 The map attribute remaps cell values.
@@ -346,9 +341,9 @@ The inrange attribute is a function that returns True if the cell's value is wit
 <number label="Q10_2" size="3" title="Please enter a number:"/>
 <suspend/>
 <exec>
-print Q10_1.r1.inrange(1,100)
-print Q10_1.r2.inrange(1,100)
-print Q10_2.inrange(1,100)
+print(Q10_1.r1.inrange(1,100))
+print(Q10_1.r2.inrange(1,100))
+print(Q10_2.inrange(1,100))
 </exec>
 The code above produces the following result:
 3.8: empty
@@ -363,10 +358,10 @@ The empty attribute returns True if the cell's value is None or blank.
 </number>
 <suspend/>
 <exec>
-print Q10_1.r1.empty
-print Q10_1.r2.empty
-print Q10_2.r1.empty
-print Q10_2.r2.empty
+print(Q10_1.r1.empty)
+print(Q10_1.r2.empty)
+print(Q10_2.r1.empty)
+print(Q10_2.r2.empty)
 </exec>
 The code above produces the following result:
 3.9: open
@@ -381,8 +376,8 @@ Q10.r2.open = "Description"
 </checkbox>
 <suspend/>
 <exec>
-print Q10.r2.open
-print Q10.r3.open
+print(Q10.r2.open)
+print(Q10.r3.open)
 </exec>
 <html label="Q10_Selection" where="survey">
 You selected [pipe: Q10]!
@@ -399,8 +394,8 @@ Q10.r2.open = "Description"
 <row label="r3" open="1">Item 3</row>
 </checkbox>
 <exec>
-print Q10.r3.open
-print Q10.r3.unsafe_open
+print(Q10.r3.open)
+print(Q10.r3.unsafe_open)
 </exec>
 <html label="Q10_Selection" where="survey">
 You selected [pipe: Q10]!
@@ -411,9 +406,9 @@ Learn more: Secure Surveys Overview
 3.11: displayed
 The displayed attribute returns True if the cell is going to be displayed in the survey (e.g. it's not disabled and its cond="..." is True).
 <exec>
-print Q10.r1.displayed
-print Q10.r2.displayed
-print Q10.r3.displayed
+print(Q10.r1.displayed)
+print(Q10.r2.displayed)
+print(Q10.r3.displayed)
 </exec>
 <radio label="Q10" title="Please select one:">
 <row label="r1">Item 1</row>
@@ -444,10 +439,10 @@ eachRow.val = eachRow.ival
 </number>
 <suspend/>
 <exec>
-print Q10_1.r1.val # prints True
-print Q10_1.r2.val # prints None
-print Q10_2.r1.val # prints 0
-print Q10_2.r2.val # prints 0
+print(Q10_1.r1.val) # prints True
+print(Q10_1.r2.val) # prints None
+print(Q10_2.r1.val) # prints 0
+print(Q10_2.r2.val) # prints 0
 </exec>
 The code above produces the following result:
 3.13: ival
@@ -470,10 +465,10 @@ The code above produces the following result:
 3.14: group
 The group attribute returns the cell's primary (first) group.
 <exec>
-print Q10.r1.group # prints group object
-print Q10.r1.group.label # prints "g1"
-print Q10.r2.group.label # prints "g2"
-print Q10.r2.group.text # prints "Group 2"
+print(Q10.r1.group) # prints group object
+print(Q10.r1.group.label) # prints "g1"
+print(Q10.r2.group.label) # prints "g2"
+print(Q10.r2.group.text) # prints "Group 2"
 </exec>
 <radio label="Q10" title="Please select one:">
 <group label="g1">Group 1</group>
@@ -488,14 +483,14 @@ The code above produces the following result:
 3.15: value
 The value attribute returns the cell's data file value.
 <exec>
-print Q10.c5.value # prints 5
-print Q10.c4.value # prints 4
-print Q10.c3.value # prints 3
-print Q11.r1.value # prints 2
-print Q11.r2.value # prints 4
-print Q11.r3.value # prints 6
-print Q11.r4.value # prints 8
-print Q12.r1.value # prints 9001
+print(Q10.c5.value) # prints 5
+print(Q10.c4.value) # prints 4
+print(Q10.c3.value) # prints 3
+print(Q11.r1.value) # prints 2
+print(Q11.r2.value) # prints 4
+print(Q11.r3.value) # prints 6
+print(Q11.r4.value) # prints 8
+print(Q12.r1.value) # prints 9001
 </exec>
 <radio label="Q10" type="rating" values="order" ratingDirection="reverse">
 <title>Please rate your experience:</title>
