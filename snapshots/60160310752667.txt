@@ -1,0 +1,7 @@
+Title: December 15, 2026 Release Notes 
+Release Date: December 15, 2026
+Bug Fixes
+Portal
+An issue that caused false errors when creating new surveys using Firefox has been resolved.
+Programming and Tools: Custom Code Elements (Logic Nodes)
+The Research Defender REVIEW v1 logic node no longer fatals when an expected key is missing from the response.

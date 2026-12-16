@@ -11711,6 +11711,171 @@
      "text": "        "
     }
    ]
+  },
+  {
+   "id": 4409477120539,
+   "title": "Create and Manage Companies",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409477120539-Create-and-Manage-Companies",
+   "edited_at": "2026-12-15T18:23:18Z",
+   "detected_at": "2026-12-16T08:46:37Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "changed",
+     "old": "… the company page. Then click \"Company Settings\".",
+     "new": "… the company page. Then select Company Settings."
+    },
+    {
+     "op": "changed",
+     "old": "… satisfied with your settings, click \"Save\" to apply them.",
+     "new": "… satisfied with your settings, select Save Settings to apply them."
+    }
+   ]
+  },
+  {
+   "id": 4409477134875,
+   "title": "Uploading System Files",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409477134875-Uploading-System-Files",
+   "edited_at": "2026-12-15T15:56:50Z",
+   "detected_at": "2026-12-16T08:46:37Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "added",
+     "text": "Note: Videos uploaded to the project directory are purged after six months. Videos uploaded directly to the survey and added under the company directory are not purged."
+    }
+   ]
+  },
+  {
+   "id": 4409461402651,
+   "title": "Video Player Element",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409461402651-Video-Player-Element",
+   "edited_at": "2026-12-15T15:56:49Z",
+   "detected_at": "2026-12-16T08:46:37Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "added",
+     "text": "Note: Videos uploaded to the project directory are purged after six months. Videos uploaded directly to the survey and added under the company directory are not purged."
+    }
+   ]
+  },
+  {
+   "id": 4409461397275,
+   "title": "Media Evaluator Element",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409461397275-Media-Evaluator-Element",
+   "edited_at": "2026-12-15T15:56:48Z",
+   "detected_at": "2026-12-16T08:46:37Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "added",
+     "text": "Note: Videos uploaded to the project directory are purged after six months. Videos uploaded directly to the survey and added under the company directory are not purged."
+    }
+   ]
+  },
+  {
+   "id": 4409476995739,
+   "title": "Legacy Video Player Element",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409476995739-Legacy-Video-Player-Element",
+   "edited_at": "2026-12-15T15:56:47Z",
+   "detected_at": "2026-12-16T08:46:37Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "added",
+     "text": "Note: Videos uploaded to the project directory are purged after six months. Videos uploaded directly to the survey and added under the company directory are not purged."
+    }
+   ]
+  },
+  {
+   "id": 60160310752667,
+   "title": "December 15, 2026 Release Notes ",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/60160310752667-December-15-2026-Release-Notes",
+   "edited_at": "2026-12-15T15:56:46Z",
+   "detected_at": "2026-12-16T08:46:37Z",
+   "kind": "new",
+   "changes": []
+  },
+  {
+   "id": 5313450889627,
+   "title": "Importing Recipients from Salesforce\n        ",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/5313450889627-Importing-Recipients-from-Salesforce",
+   "edited_at": "2026-06-16T18:10:08Z",
+   "detected_at": "2026-12-16T08:46:37Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "removed",
+     "text": "        "
+    }
+   ]
+  },
+  {
+   "id": 4409470034459,
+   "title": "Tips for Simplifying Logic\n        ",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409470034459-Tips-for-Simplifying-Logic",
+   "edited_at": "2024-07-17T11:11:24Z",
+   "detected_at": "2026-12-16T08:46:37Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "removed",
+     "text": "        "
+    }
+   ]
+  },
+  {
+   "id": 4409461532827,
+   "title": "Renaming a Survey\n        ",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/4409461532827-Renaming-a-Survey",
+   "edited_at": "2024-07-17T11:11:06Z",
+   "detected_at": "2026-12-16T08:46:37Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "removed",
+     "text": "        "
+    }
+   ]
+  },
+  {
+   "id": 9897655404699,
+   "title": "Beacon M16 Release Notes\n        ",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/9897655404699-Beacon-M16-Release-Notes",
+   "edited_at": "2024-07-17T11:08:49Z",
+   "detected_at": "2026-12-16T08:46:37Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "removed",
+     "text": "        "
+    }
+   ]
+  },
+  {
+   "id": 9897748472731,
+   "title": "147.9 Release Notes\n        ",
+   "url": "https://forstasurveys.zendesk.com/hc/en-us/articles/9897748472731-147-9-Release-Notes",
+   "edited_at": "2024-07-17T11:07:47Z",
+   "detected_at": "2026-12-16T08:46:37Z",
+   "kind": "updated",
+   "more": 0,
+   "changes": [
+    {
+     "op": "removed",
+     "text": "        "
+    }
+   ]
   }
  ]
 }

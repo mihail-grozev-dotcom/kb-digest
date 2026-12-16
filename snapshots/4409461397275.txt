@@ -17,6 +17,7 @@ Enter the question and instruction text in the areas provided. Then use the Opti
 1.1: Uploading the Video
 Videos must be uploaded to the file manager. To access the file manager, select Upload System Files from the More Tools drop-down under Build. See Uploading System Files to learn how to use the file manager and upload your video file.
 Important: Usage fees apply for video files. Contact your Account Manager for pricing specifics.
+Note: Videos uploaded to the project directory are purged after six months. Videos uploaded directly to the survey and added under the company directory are not purged.
 The video file must be in one of the following supported formats:
 .mp4 (mobile compatible)
 .mov (mobile compatible)

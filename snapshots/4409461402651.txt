@@ -17,6 +17,7 @@ Note: Your question label should not contain the word "ad", as this will result 
 2.1: Uploading a Video File
 Videos must be uploaded using the system file manager. See Uploading System Files to learn how to access the file manager and upload your video.
 Usage fees apply for video files. Please contact your Account Manager for pricing specifics.
+Note: Videos uploaded to the project directory are purged after six months. Videos uploaded directly to the survey and added under the company directory are not purged.
 Video files must be uploaded in one of the following formats:
 .mp4 (mobile compatible)
 .mov (mobile compatible)

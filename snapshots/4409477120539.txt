@@ -72,6 +72,6 @@ Tip: You can also locate a company by entering the company directory (e.g., 9d3)
 2.2: Accessing Saved Groups
 Saved company groups will appear in the "Companies" menu. To access a saved company group, click your company name or logo in the Portal and select from the list under "Company Groups".
 3: Editing Companies
-To edit the settings for an existing company, first click the company name or logo in the Portal to open the company page. Then click "Company Settings".
+To edit the settings for an existing company, first click the company name or logo in the Portal to open the company page. Then select Company Settings.
 The Company Settings page appears, where you can edit all the settings and access permissions for your company.
-Once you are satisfied with your settings, click "Save" to apply them.
+Once you are satisfied with your settings, select Save Settings to apply them.
